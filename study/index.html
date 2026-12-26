@@ -3,8 +3,8 @@
 /* not logged in: the first page of the hub shows, clean and with nothing saved. a tap on anything else opens the login, then goes to what was tapped */
 try{if(parent!==window&&parent.document.documentElement.dataset.view==='visitor'){document.documentElement.classList.add('guest');const m={};Object.defineProperty(window,'localStorage',{value:{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}});
 const stop=(e,go)=>{e.preventDefault();e.stopImmediatePropagation();parent.fwNeed(go)};
-addEventListener('click',e=>{const b=e.target.closest('button,a,[role=button],[role=checkbox],[data-up]');if(!b||b.closest('[data-grade],.fbcat')||b.type==='submit'&&b.closest('form'))return;const p=e.target.closest('[data-pick]'),s=b.closest('[data-s]');stop(e,p?{pick:p.dataset.pick}:s?{s:s.dataset.s}:b.closest('[data-bk],.bkc:not([data-up])')?{s:'book'}:{})},true);
-addEventListener('submit',e=>{const x=e.target.querySelector('textarea');stop(e,{fb:x?x.value.slice(0,800):''})},true)}}catch(e){}</script><meta charset="utf-8"><link rel="stylesheet" href="../m/fonts/fonts.css"><meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1">
+addEventListener('click',e=>{const b=e.target.closest('button,a,[role=button],[role=checkbox],[data-up],textarea,input,label');if(!b||b.closest('.fbcat'))return;const p=e.target.closest('[data-pick]'),s=b.closest('[data-s]');stop(e,p?{pick:p.dataset.pick}:s?{s:s.dataset.s}:b.closest('[data-bk],.bkc:not([data-up])')?{s:'book'}:{})},true);
+addEventListener('submit',e=>stop(e,{}),true);addEventListener('focusin',e=>{if(e.target.matches('textarea,input'))e.target.readOnly=true})}}catch(e){}</script><meta charset="utf-8"><link rel="stylesheet" href="../m/fonts/fonts.css"><meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>klumvo study hub</title>
 <script>window.FWLLIS_FULL=1</script>
 <style>.guest [data-a=reset1]{display:none}

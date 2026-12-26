@@ -827,7 +827,7 @@ ${vids.length?`<div class="bx-sep"><i></i></div><h2 class="bx-h2">Watch the buil
 <div class="bx-nav"><a class="bx-btn c-peach" href="#${pr.id}">← ${esc(pr.t)}</a>${BUD}<a class="bx-btn c-blue" href="#${nx.id}">${esc(nx.t)} →</a></div></section>`};
 let accAt=0;
 /* 3D plushies: owner only. on the real site the files sit in private storage, not in the site folder */
-const plushGet=n=>FW?FW.ownerFile(n):fetch(n=='sharp.json'&&!/^localhost/.test(location.host)?'/_blob/af62fcc59f804827c38667664108c68a':'plushies/'+n).then(r=>{if(!r.ok)throw 0;return r.blob()});let sharp=null,plUrl=null;
+const plushGet=n=>FW?FW.ownerFile(n):fetch(n=='sharp.json'&&!/^localhost/.test(location.host)?'/_blob/bd94f055d0dc12f8413462462b0244b6':'plushies/'+n).then(r=>{if(!r.ok)throw 0;return r.blob()});let sharp=null,plUrl=null;
 window.fwPlush=()=>sharp=sharp||plushGet('sharp.json').then(b=>b.text()).then(JSON.parse).catch(e=>{sharp=null;throw e});
 async function plushIn(){const f=document.querySelector('.plf');try{plUrl=plUrl||!FW&&'plushies/plushies.html'||URL.createObjectURL(new Blob([await plushGet('plushies.html')],{type:'text/html'}));if(!f.isConnected)return;f.src=plUrl;f.onload=()=>fwPlush().catch(()=>{})}catch(e){if(f.isConnected)f.outerHTML='<section class="narrow"><h1>plushies</h1><p class="lead2">Can’t load them right now.</p></section>'}}
 const askIn=b=>root.classList.toggle('login',b);

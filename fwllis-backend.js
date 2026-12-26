@@ -100,6 +100,8 @@ var fw=window.fw={
   agree:async function(o){await need();return agree(o)},
   setImprove:async function(on){await need();Object.assign(me,bad(await sb.from('profiles').update({improve_ok:!!on}).eq('id',me.id).select('improve_ok').single()));return me.improve_ok},
   shareAnswer:async function(row){if(!me||!me.improve_ok)return false;return !(await sb.from('shared_answers').insert({data:row})).error},
+  /* a locked address, like link('github'). '' when this person may not have it */
+  link:async function(name){await need();var d=bad(await sb.from('links').select('url').eq('name',String(name)).maybeSingle());return d?d.url:''},
   /* asking for a pass */
   ask:async function(pass){await need();var r=await sb.from('access_requests').insert({pass:pass});if(r.error&&r.error.code!=='23505')throw r.error;if(me.asked.indexOf(pass)<0)me.asked.push(pass);return true},
   /* owner only from here. for everyone else the database answers with nothing or an error */

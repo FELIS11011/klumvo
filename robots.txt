@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /study/units/
+Disallow: /study/dg/
+Sitemap: https://klumvo.com/sitemap.xml

@@ -838,7 +838,7 @@ function show(){let h=(location.hash||'#home').slice(1);if(root.dataset.view==='
  document.querySelectorAll('#nav a:not(.subtab)').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+page?'page':'false'));document.querySelectorAll('#nav .subtab').forEach(a=>a.setAttribute('aria-current','false'));window.__fwDraw&&setTimeout(window.__fwDraw,30);scrollTo(0,0)}
 addEventListener('hashchange',show);
 let need=null;const nope=document.getElementById('nope');
-document.getElementById('app').addEventListener('click',e=>{const a=e.target.closest('[data-need]');if(!a)return;e.preventDefault();if(FW?!ME():root.dataset.view==='visitor'){if(a.dataset.need==='builds')location.hash='#builds';else askIn(true);return}need=a.dataset.need;
+document.getElementById('app').addEventListener('click',e=>{const a=e.target.closest('[data-need]');if(!a)return;e.preventDefault();if(FW?!ME():root.dataset.view==='visitor'){const to=a.dataset.need==='builds'?'#builds':'#login';if(location.hash===to)askIn(true);else location.hash=to;return}need=a.dataset.need;
  document.getElementById('nm').textContent='Your account doesn’t have access to '+a.dataset.name+'.';const ask=document.getElementById('nask'),A0=acc(),u0=A0.people[0]||{e:''},sent=FW?ME().asked.includes(need):(A0.req||[]).some(r=>r.e===u0.e&&r.k===need);ask.textContent=sent?'Request sent ✓':'Ask for access';ask.disabled=sent;nope.hidden=false});
 document.getElementById('nok').addEventListener('click',()=>nope.hidden=true);
 nope.addEventListener('click',e=>{if(e.target===nope)nope.hidden=true});

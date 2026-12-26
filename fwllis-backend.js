@@ -2,7 +2,7 @@
    What people may see is decided by the database, not here. Nothing in this file is secret. */
 (function(){
 'use strict';
-var VERSION='2026-12-26';                 /* date of the privacy + rules pages. new date = everyone is asked again */
+var VERSION='2026-12-26b';                 /* date of the privacy + rules pages. new date = everyone is asked again */
 var URL_='https://xcdwbsxovjyoooqqemmy.supabase.co', KEY='sb_publishable_yPaNIcGe-pakXOuGumL2QQ__lQi2bB5';
 
 /* uploads open through a private link that works for a few minutes */

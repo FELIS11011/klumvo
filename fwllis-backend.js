@@ -2,7 +2,10 @@
    What people may see is decided by the database, not here. Nothing in this file is secret. */
 (function(){
 'use strict';
-var VERSION='2026-12-26g';                 /* date of the privacy + rules pages. new date = everyone is asked again */
+var VERSION='2026-12-26g';                 /* date of the privacy + rules pages. set by the package script from AV in index.html */
+var ASK_FROM='2026-12-26g';                /* people who agreed to this version or a later one are NOT asked again.
+   raise it ONLY when what we collect or do with it really changes. a wording fix changes VERSION, never this */
+function agreed(v){return !!v&&v>=ASK_FROM}
 var URL_='https://xcdwbsxovjyoooqqemmy.supabase.co', KEY='sb_publishable_yPaNIcGe-pakXOuGumL2QQ__lQi2bB5';
 
 /* uploads open through a private link that works for a few minutes */
@@ -52,17 +55,24 @@ function fail(code,e){var x=new Error(code);x.code=code;x.cause=e;return x}
 /* ---- who is here ---- */
 var me=null,subs=[];
 function tell(){subs.slice().forEach(function(f){try{f(me)}catch(e){console.error(e)}})}
+/* the login kept on this device. it is only removed when the server says it is over, never because of bad wifi */
+function kept(){try{var k=JSON.parse(localStorage.getItem('sb-xcdwbsxovjyoooqqemmy-auth-token')||'null');return k&&k.user&&k.refresh_token?k.user:null}catch(_){return null}}
+function offlineMe(id){return{id:id,offline:true,owner:false,passes:[],asked:[],status:'ok',agreed_version:VERSION}}
 async function loadMe(){
-  var s=(await sb.auth.getSession()).data.session;
-  if(!s){me=null;return me}
+  var s=(await sb.auth.getSession()).data.session,k;
+  if(!s){k=kept();if(k)deviceFor(k.id);me=k?offlineMe(k.id):null;return me}
   deviceFor(s.user.id);
-  var r=await sb.rpc('my_account');
-  if(r.error||!r.data){
-    if(r.status===401||r.status===403||(!r.error&&!r.data)){await sb.auth.signOut({scope:'local'});me=null;return me} /* account was deleted or logged out elsewhere */
-    me={id:s.user.id,offline:true,owner:false,passes:[],asked:[],status:'ok',agreed_version:VERSION};return me}
+  var r=await sb.rpc('my_account'),no=function(){return r.status===401||r.status===403||(!r.error&&!r.data)};
+  if(no()){ /* an old pass or a wrong clock: get a new pass once before believing it */
+    var f=await sb.auth.refreshSession();
+    if(!f.error)r=await sb.rpc('my_account');
+    else{k=kept();me=k?offlineMe(k.id):null;return me}
+    if(no()&&r.status!==401){await sb.auth.signOut({scope:'local'});me=null;return me} /* the account was deleted */
+  }
+  if(r.error||!r.data){me=offlineMe(s.user.id);return me}
   me=r.data;
   var a=null;try{a=JSON.parse(localStorage.getItem('fw-agree')||'null');localStorage.removeItem('fw-agree')}catch(_){}
-  if(a&&a.version===VERSION&&Date.now()-a.at<36e5&&me.agreed_version!==VERSION)try{await agree(a)}catch(e){console.warn('fwllis: agreement not saved, will ask again')}
+  if(a&&a.version===VERSION&&Date.now()-a.at<36e5&&!agreed(me.agreed_version))try{await agree(a)}catch(e){console.warn('fwllis: agreement not saved, will ask again')}
   return me;
 }
 async function agree(o){
@@ -105,7 +115,7 @@ function slips(a,b){var d=[],i,j;for(i=0;i<=a.length;i++){d[i]=[i];for(j=1;j<=b.
 function mailTip(m){m=mailOf(m);var at=m.lastIndexOf('@');if(at<1)return'';var who=m.slice(0,at),d=m.slice(at+1).replace(/,/g,'.').replace(/\.+$/,'');
   if(MAILS.indexOf(d)>=0)return d===m.slice(at+1)?'':who+'@'+d;
   var best='',n=3;MAILS.forEach(function(x){var k=slips(d,x);if(k<n&&k<=(x.length>8?2:1)){n=k;best=x}});return best?who+'@'+best:''}
-var ready=(async function(){
+var started=(async function(){
   try{
     if(link){var r=await sb.auth.verifyOtp(link);if(r.error)loginError=words(r.error)}
     else{var i=await sb.auth.initialize();if(i&&i.error&&!loginError)loginError=words(i.error)}
@@ -114,7 +124,12 @@ var ready=(async function(){
   }catch(e){if(!loginError)loginError=words(e)}
   return me;
 })();
+/* slow wifi: someone who is logged in on this device gets in after 5 seconds, the account follows when it answers */
+var ready=!kept()||hadCode||link?started:Promise.race([started,new Promise(function(ok){setTimeout(function(){if(!me){var k=kept();if(k){me=offlineMe(k.id);loginError='';started.then(function(){loginError='';tell()})}}ok(me)},5000)})]);
+function wake(){if(me&&me.offline)loadMe().then(function(){if(!me||!me.offline)tell()}).catch(function(){})}
+addEventListener('online',wake);document.addEventListener('visibilitychange',function(){if(!document.hidden)wake()});
 sb.auth.onAuthStateChange(function(ev,s){
+  if(ev==='TOKEN_REFRESHED')setTimeout(wake,0);
   /* logged out or switched account in another tab */
   if(ev==='SIGNED_OUT'&&me){me=null;setTimeout(tell,0)}
   else if(ev==='SIGNED_IN'&&s&&me&&s.user.id!==me.id)setTimeout(function(){location.reload()},0);
@@ -131,7 +146,7 @@ var fw=window.fw={
   refresh:async function(){await loadMe();tell();return me},
   onChange:function(f){subs.push(f)},
   loginError:function(){return loginError},                /* '' or one sentence to show on the login page */
-  needsAgree:function(){return !!me&&!me.offline&&me.agreed_version!==VERSION},
+  needsAgree:function(){return !!me&&!me.offline&&!agreed(me.agreed_version)},
   /* agree: {improve:true/false} when the first box was ticked on the sign-up page. leave out on the login page */
   login:async function(o){keepAgree(o);var r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:back()}});return r.error?words(r.error):''},
   emailLink:async function(mail,o){keepAgree(o);var r=await sb.auth.signInWithOtp({email:String(mail).trim(),options:{emailRedirectTo:back()}});return r.error?words(r.error):''},
@@ -209,7 +224,7 @@ function place(){
 /* also added up for everyone together: phone or computer, the language, which page */
 function device(){return !matchMedia('(pointer:coarse)').matches?'computer':Math.min(screen.width,screen.height)<600?'phone':'tablet'}
 function lang(){try{return localStorage.getItem('klumvo-lang')==='zh'?'zh':'en'}catch(_){return 'en'}}
-function counts(){return !!me&&!me.offline&&!me.owner&&me.status==='ok'&&me.agreed_version===VERSION}
+function counts(){return !!me&&!me.offline&&!me.owner&&me.status==='ok'&&agreed(me.agreed_version)}
 function send(last){
   var a=clock.at,n=Math.floor(clock.secs),stay=clock.stay===1;
   if(!a||!tok||!counts()||(n<1&&!clock.opened&&!stay))return;

@@ -13,7 +13,7 @@ const swap=n=>{const t=n.data;E.lastIndex=0;if(!E.test(t))return;const p=n.paren
 while(m=E.exec(t)){f.append(t.slice(i,m.index));i=m.index+m[0].length;const s=X[[...m[0]][0]]||(p.classList.contains('big-e')?'m/fz/star':'');if(s){const g=new Image();const q=I[s.slice(5)];g.src=q&&s.startsWith('m/fz/')?'data:image/webp;base64,'+q:B+s+'.webp';g.alt='';g.className='fzi';f.append(g);any=1}else if(t[i]===' ')i++}
 f.append(t.slice(i));n.replaceWith(f)};
 /* λ_film, V_E, I_out: show the small letters low */
-const LO=/([FEVIλvpRn])_(film|vacuum|planet|air|out|in|[cNkTEyfxge2])(?![A-Za-z0-9])/;
+const LO=/([FEVIλvpRnMaghrWμθTKPLtA])_(film|vacuum|planet|air|out|in|max|min|net|old|new|large|small|[cNkTEyfxgeshbmrn]|[0-9]{1,2})(?![A-Za-z0-9])/;
 const low=n=>{if(!LO.test(n.data)||!n.parentElement||n.parentElement.closest(SKIP))return;const f=document.createDocumentFragment();let t=n.data,m;while(m=LO.exec(t)){const s=document.createElement('sub');s.textContent=m[2];f.append(t.slice(0,m.index)+m[1],s);t=t.slice(m.index+m[0].length)}f.append(t);n.replaceWith(f)};
 const run=r=>{if(r.nodeType===3){swap(r);if(r.isConnected)low(r);return}if(r.nodeType!==1)return;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),a=[];let n;while(n=w.nextNode())a.push(n);a.forEach(swap);a.forEach(low)};
 const start=()=>{run(document.body);new MutationObserver(L=>{for(const m of L)m.type==='characterData'?run(m.target):m.addedNodes.forEach(run)}).observe(document.body,{childList:true,subtree:true,characterData:true})};

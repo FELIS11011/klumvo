@@ -18,8 +18,8 @@ const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 /* cards with choices are multiple choice on paper, the rest get a box to write in */
 const doc=async()=>{const i=info(),[k,no,title]=i,u=unit(i),M=u?u.M:[],meta=M.length?(await E.getMC(M[0][0])).meta:{},one=M.length==1;
  const T={match:[],mc:[],blank:[],extra:[],short:[],apply:[]},R=[],F=[];
- for(const c of E.st.deck){const l=DATA[c.s][c.li],[,q0,a0,n0,,w]=l.qs[c.qi],q=noEmoji(q0),a=noEmoji(a0),n=(n0||[]).map(noEmoji).filter(Boolean);
-  if(w&&w.length){T.mc.push({q,a,wrong:w.slice(0,3).map(noEmoji),why:n.join(' · ')});continue}
+ for(const c of E.st.deck){const l=DATA[c.s][c.li],[,q0,a0,n0,,w,sh]=l.qs[c.qi],q=noEmoji(q0),a=noEmoji(a0),n=(n0||[]).map(noEmoji).filter(Boolean);
+  if(w&&w.length){T.mc.push({q,a:sh?noEmoji(sh):a,wrong:w.slice(0,3).map(noEmoji),why:(sh?[a,...n]:n).join(' · ')});continue}
   const f=FA.card(c.s,q0),r=P.drill(c.s+'|'+l.id,q0)||FA.rub(q0),calc=!!f||c.s=='math';
   /* a calculation: 1 mark for each step. words: as many ideas as the marker looks for on the screen */
   const m=calc?clamp(n.length,1,4):clamp((r?P.parse(r):P.auto(a0)).need||1,1,6);

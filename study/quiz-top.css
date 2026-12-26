@@ -12,3 +12,13 @@
 }
 /* English > Presentations: the hub has its own .pr{white-space:nowrap}, so no line in here could wrap. all sizes, laptops too */
 .en>.pr{white-space:normal}
+/* phones only: mock tests + topic cards. same as quiz-top.css does for quizzes: paws in one row that swipes, no paw key, so the question starts higher */
+@media(max-width:700px){
+#app .play .paws.paws{display:flex!important;flex-wrap:nowrap;align-items:center;gap:0!important;min-width:0;max-width:100%;overflow:auto hidden!important;overscroll-behavior-x:contain;scrollbar-width:none;margin:0;padding:0 10px}
+.play .paws.paws::-webkit-scrollbar{display:none}
+.play,.play>div{min-width:0}
+#app .play .paws.paws .paw.paw.paw{flex:0 0 44px;width:44px!important;height:48px!important;margin:0;background-size:30px 30px!important;background-position:center!important;background-repeat:no-repeat!important}
+#app .play .paws.paws .paw.paw.paw.cur{background-size:42px 42px!important}
+.play .pwk.pwk{flex-wrap:nowrap;align-items:center;justify-content:space-between;margin:0}
+.play .pwk>.k-ok,.play .pwk>.k-miss,.play .pwk>.k-no{display:none}
+}

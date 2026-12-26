@@ -2,7 +2,7 @@
    What people may see is decided by the database, not here. Nothing in this file is secret. */
 (function(){
 'use strict';
-var VERSION='2026-12-26d';                 /* date of the privacy + rules pages. new date = everyone is asked again */
+var VERSION='2026-12-26g';                 /* date of the privacy + rules pages. new date = everyone is asked again */
 var URL_='https://xcdwbsxovjyoooqqemmy.supabase.co', KEY='sb_publishable_yPaNIcGe-pakXOuGumL2QQ__lQi2bB5';
 
 /* uploads open through a private link that works for a few minutes */
@@ -164,8 +164,19 @@ var fw=window.fw={
   ask:async function(pass){await need();var r=await sb.from('access_requests').insert({pass:pass});if(r.error&&r.error.code==='23502')throw fail('prove_email',r.error);if(r.error&&r.error.code!=='23505')throw r.error;if(me.asked.indexOf(pass)<0)me.asked.push(pass);return true},
   /* owner only from here. for everyone else the database answers with nothing or an error */
   requests:async function(){return bad(await sb.from('access_requests').select('id,name,email,pass,created_at').eq('status','waiting').order('created_at'))},
-  answer:async function(id,yes){return bad(await sb.rpc('answer_request',{request_id:id,yes:!!yes}))},
-  myUsers:async function(){return bad(await sb.rpc('my_users'))},      /* {today,people:[{email,joined,last,secs,status}],days,weeks,use}. the database refuses everyone but the owner */
+  answer:async function(id,yes){return bad(await sb.rpc('answer_request_all',{request_id:id,yes:!!yes}))},
+  myUsers:async function(){return bad(await sb.rpc('my_users_3'))},      /* {today,people:[{email,joined,last,secs,status}],days,weeks,use}. the database refuses everyone but the owner */
+  /* everything people sent: marks + feedback, uploads, answers shared for the marking, blocked codes. a code is random, it isn't a name */
+  inbox:async function(){var r=await Promise.all([
+      sb.from('reports').select('id,kind,code,data,improve_ok,created_at,done').order('created_at',{ascending:false}).limit(1000),
+      sb.from('uploads').select('id,code,path,name,type,size,subject,created_at,done').order('created_at',{ascending:false}).limit(1000),
+      sb.from('shared_answers').select('id,data,created_at').order('created_at',{ascending:false}).limit(100),
+      sb.from('blocked_codes').select('code,added_at').order('added_at',{ascending:false})]).then(function(L){return L.map(bad)});
+    return{reports:r[0],uploads:r[1],shared:r[2],blocked:r[3]}},
+  setDone:async function(what,id,yes){bad(await sb.rpc('set_done',{what:what,row_id:String(id),yes:!!yes}));return true},
+  removeSent:async function(what,id){bad(await sb.from(what==='upload'?'uploads':'reports').delete().eq('id',id));return true},
+  setBlocked:async function(code,on){bad(on?await sb.from('blocked_codes').upsert({code:code},{ignoreDuplicates:true}):await sb.from('blocked_codes').delete().eq('code',code));return true},
+  setPaused:async function(mail,on){return bad(await sb.rpc('set_paused',{mail:mail,yes:!!on}))},   /* paused = can log in, nothing opens */
   people:async function(){return bad(await sb.from('access').select('email,name,passes').order('created_at'))},
   setPasses:async function(mail,name,passes){var row={email:String(mail).trim().toLowerCase(),passes:passes};if(name)row.name=name;bad(await sb.from('access').upsert(row));return true},
   removePerson:async function(mail){bad(await sb.from('access').delete().eq('email',String(mail).trim().toLowerCase()));return true},
@@ -195,13 +206,16 @@ function place(){
     return{c:c,i:'',l:''};
   }catch(_){return no}
 }
+/* also added up for everyone together: phone or computer, the language, which page */
+function device(){return !matchMedia('(pointer:coarse)').matches?'computer':Math.min(screen.width,screen.height)<600?'phone':'tablet'}
+function lang(){try{return localStorage.getItem('klumvo-lang')==='zh'?'zh':'en'}catch(_){return 'en'}}
 function counts(){return !!me&&!me.offline&&!me.owner&&me.status==='ok'&&me.agreed_version===VERSION}
 function send(last){
   var a=clock.at,n=Math.floor(clock.secs),stay=clock.stay===1;
   if(!a||!tok||!counts()||(n<1&&!clock.opened&&!stay))return;
   var open=clock.opened;clock.secs-=n;clock.opened=false;if(stay)clock.stay=2;
-  try{fetch(URL_+'/rest/v1/rpc/count_time',{method:'POST',keepalive:!!last,headers:{apikey:KEY,authorization:'Bearer '+tok,'content-type':'application/json'},
-    body:JSON.stringify({p_secs:n,p_course:a.c,p_item:a.i,p_label:a.l,p_opened:open,p_stayed:stay})}).catch(function(){})}catch(_){}
+  try{fetch(URL_+'/rest/v1/rpc/count_use',{method:'POST',keepalive:!!last,headers:{apikey:KEY,authorization:'Bearer '+tok,'content-type':'application/json'},
+    body:JSON.stringify({p:{secs:n,course:a.c,item:a.i,label:/[\u3400-\u9fff]/.test(a.l)?'':a.l,opened:open,stayed:stay,device:device(),lang:lang(),page:document.documentElement.dataset.page||''}})}).catch(function(){})}catch(_){}
 }
 function tick(){
   var now=Date.now(),gone=Math.min(10,(now-clock.tick)/1000);clock.tick=now;

@@ -1,6 +1,6 @@
 /* phones only: the row of paws slides by itself so the one u are on is in the middle */
 (()=>{if(!matchMedia('(max-width:700px)').matches)return;const app=document.getElementById('app');
-let was=null;const go=()=>{const r=app.querySelector('.mt .paws'),c=r&&r.querySelector('.cur');if(!c||c===was)return;was=c;const a=r.getBoundingClientRect(),b=c.getBoundingClientRect();r.scrollLeft+=b.left+b.width/2-a.left-a.width/2};
+let was=null;const go=()=>{const r=app.querySelector('.mt .paws,.play .paws'),c=r&&r.querySelector('.cur');if(!c||c===was)return;was=c;const a=r.getBoundingClientRect(),b=c.getBoundingClientRect();r.scrollLeft+=b.left+b.width/2-a.left-a.width/2};
 let t=0;new MutationObserver(()=>{cancelAnimationFrame(t);t=requestAnimationFrame(go)}).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});go()})();
 /* phones only: "find each part" pictures. the number boxes are about 40 x 10, so a tap close to one counts for the nearest */
 (()=>{if(!matchMedia('(max-width:700px)').matches)return;

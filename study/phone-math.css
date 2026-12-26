@@ -1,0 +1,8 @@
+/* phones + tablets: long formulas on their own lines (classes only phone-math.js adds, so laptops never get them) */
+@media(max-width:700px),(pointer:coarse){
+.mt.sp2 .mt-b .katex.mpw{display:block;margin:4px 0}
+.mt.sp2 .mt-b .mpl{display:block;margin:0 0 9px;text-align:left}
+.mt.sp2 .mt-b .mpl:last-child{margin-bottom:0}
+.mt.sp2 .mt-b .mpl.mpc{margin-inline-start:16px}
+.mt.sp2 .mt-b table.mpt :is(td,th){padding:7px 5px!important;font-size:17px!important}
+}

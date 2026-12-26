@@ -70,3 +70,25 @@ pre,[style*="white-space:pre-wrap"]{font-size:17px!important;font-weight:500!imp
 @media(max-width:700px){.bkr{grid-template-columns:1fr;gap:22px;margin-bottom:34px}.bkr~.tilewrap:has(.pickhint){margin-top:84px!important}}
 /* 5 or 9 classes: end with 3 + 2, never one giant card */
 @media(min-width:1000px){.many .tile.tile:nth-child(4n+1):nth-last-child(5),.many .tile.tile:nth-child(4n+2):nth-last-child(4),.many .tile.tile:nth-child(4n+3):nth-last-child(3){grid-column:span 4}.many .tile.tile:nth-child(4n+4):nth-last-child(2),.many .tile.tile:nth-child(4n+1):last-child{grid-column:span 6}}
+
+/* phone: hub first page, less empty space */
+@media(max-width:600px){
+#app>div:empty:has(+.bkr){height:12px!important}
+.bkr.bkr{grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.bkr.bkr>.bkc.felt{flex-direction:column;gap:4px;padding:30px 8px 28px!important;text-align:center;justify-content:center}
+.bkr.bkr>.bkc .bki{width:58px;height:58px}
+.bkr.bkr>.bkc b{font-size:min(21px,4.9vw);white-space:nowrap}.bkr.bkr>.bkc small{font-size:min(18px,4.4vw);white-space:nowrap}
+.bkr~.tilewrap:has(.pickhint){margin-top:74px!important}
+.tiles.tiles{grid-template-columns:1fr!important}
+.tiles.tiles>.subj.tile{position:relative;min-height:0!important;padding:32px 28px 26px!important;gap:2px}
+.tiles.tiles>.subj.tile>:is(.te,.tn,.tn+span){margin-left:84px!important;margin-right:42px!important}
+.tiles.tiles>.subj.tile>.te{position:static;height:auto!important;min-height:0!important;padding:0!important;margin-bottom:2px!important;font-size:18px!important}
+.tiles.tiles>.subj.tile>.te .tcode{margin:0!important;white-space:nowrap}
+.tiles.tiles>.subj.tile>.te .pic{position:absolute;left:26px;top:30px;width:78px!important;height:78px!important;margin:0!important;object-fit:contain}
+.tiles.tiles>.subj.tile>.tn+span{margin-right:0!important}
+.tiles.tiles>.subj.tile>.tn{font-size:min(24px,5.6vw)!important}
+.tiles.tiles>.subj.tile>.lbar{margin:22px 0 2px!important}
+.tiles.tiles>.subj.tile>.lpc{font-size:21px!important;white-space:nowrap}
+.fbwrap .fb.fb{padding:36px 34px 34px!important}
+.ghead.ghead :is(b,small){white-space:nowrap}
+}

@@ -1,0 +1,22 @@
+/* klumvo phone layout, study hub. phones only, loaded after phone.css */
+@media(max-width:700px){
+body{padding-inline:16px!important}
+/* thinner felt frames, words get the space */
+.bkc.felt.felt,.tiles .subj.tile.tile,.ka-head.felt.felt,.ka-unit.felt.felt,.fb.fb.fb{--w:40px}
+/* hub home */
+.tiles.tiles.tiles{gap:12px!important}
+.grades.grades{gap:10px;margin-top:20px}
+/* course page: short head, 5 units on one screen */
+.ka.ka{margin-top:0!important}.ka.ka:has(.ka-mascot){margin-top:18px!important}
+.ka-main>.ka-card.ka-card.ka-card{padding-block:15px 14px!important;margin-bottom:0!important}
+.ka-main>.ka-head.ka-head.ka-head{padding-block:20px 18px!important}
+.ka-head.ka-head .ka-race .lbar{margin-top:12px!important}
+.ka-head.ka-head .lpc{margin-top:4px!important}
+.ka-card .ka-uh.ka-uh{gap:14px 10px!important}
+#app>div:empty:has(+.bkr){height:12px!important}.bkr.bkr{grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.ka-main.ka-main{gap:14px!important;row-gap:14px!important}.ka-main>.ka-card.ka-card.ka-card,.ka-main>.ka-step.ka-step.ka-step{margin-top:0!important}
+.ka-head.ka-head:has(.ka-race) .ka-ht{min-height:74px!important}
+/* unit page */
+.homeb.homeb{margin:0 0 10px!important}
+.ka-main>.ka-step.ka-step.ka-step{padding-block:20px 20px!important;margin-bottom:0!important}
+}

@@ -1,0 +1,653 @@
+[
+{
+"id": "ham-pray",
+"k": "para",
+"b": "Hamlet",
+"q": "What does Claudius's prayer show about him?",
+"s": [
+[
+"point",
+"Claudius feels guilty, but he won't give up what the murder got him."
+],
+[
+"proof",
+"When he tries to pray, he admits, “O, my offence is rank it smells to heaven” (3.3)."
+],
+[
+"why",
+"“Rank” means rotten, so he knows exactly how bad his crime is."
+],
+[
+"proof",
+"But a moment later he gives up: “My words fly up, my thoughts remain below” (3.3)."
+],
+[
+"why",
+"His mouth is praying, but his mind is still on his crown."
+],
+[
+"link",
+"This shows that feeling sorry means nothing in this play unless someone also changes."
+]
+],
+"g": [
+"Claudius is guilty but keeps his prize",
+"“My offence is rank”",
+"He knows how bad it is",
+"“My thoughts remain below”",
+"Sorry means nothing without change"
+]
+},
+{
+"id": "ham-pat",
+"k": "para",
+"b": "Hamlet",
+"q": "Why doesn't Hamlet kill Claudius when he has the chance?",
+"s": [
+[
+"point",
+"Hamlet talks himself out of revenge by thinking too far ahead."
+],
+[
+"proof",
+"When he finds Claudius alone, he says, “Now might I do it pat, now he is praying” (3.3)."
+],
+[
+"why",
+"“Pat” means easily, so he knows this is the perfect moment."
+],
+[
+"proof",
+"Then he stops himself: “That would be scann'd” (3.3)."
+],
+[
+"why",
+"“Scann'd” means thought through. He worries that a king killed while praying will go to heaven, so he puts it off."
+],
+[
+"link",
+"This shows that the sharp mind that makes Hamlet special is also what holds him back."
+]
+],
+"g": [
+"He thinks too far ahead",
+"“Now might I do it pat”",
+"It's the perfect moment",
+"“That would be scann'd”",
+"His mind holds him back"
+]
+},
+{
+"id": "gat-light",
+"k": "para",
+"b": "The Great Gatsby",
+"q": "What does the green light mean to Gatsby?",
+"s": [
+[
+"point",
+"The green light stands for a dream that looks close but stays out of reach."
+],
+[
+"proof",
+"The first time Nick sees him, Gatsby is reaching across the water toward “a single green light, minute and far away” (ch. 1)."
+],
+[
+"why",
+"“Minute” means tiny, so even at the start his dream is small and distant."
+],
+[
+"proof",
+"Once Daisy is standing beside him, it becomes “again a green light on a dock” (ch. 5)."
+],
+[
+"why",
+"The magic is gone. The light only mattered while he couldn't have what it stood for."
+],
+[
+"link",
+"This shows that Gatsby is in love with the dream of Daisy, not only with Daisy."
+]
+],
+"g": [
+"The light is a dream out of reach",
+"“Minute and far away”",
+"It starts out tiny and distant",
+"“Again a green light on a dock”",
+"He loves the dream, not only Daisy"
+]
+},
+{
+"id": "ham-mask",
+"k": "one",
+"b": "Hamlet",
+"q": "How does Shakespeare use pretending to show what is wrong in Denmark?",
+"s": [
+[
+"book",
+"In Shakespeare's Hamlet, almost everyone at court is playing a part."
+],
+[
+"main",
+"Shakespeare shows that one lie can spread through a whole country, by making Claudius smile, Hamlet act mad, and a play tell the truth."
+],
+[
+"point",
+"First, Claudius hides a murder behind a friendly face."
+],
+[
+"proof",
+"After the Ghost tells him what happened, Hamlet says “that one may smile, and smile, and be a villain” (1.5)."
+],
+[
+"why",
+"The word “smile” is repeated, so it starts to sound like a warning sign instead of something kind."
+],
+[
+"link",
+"The lying starts at the very top, with the king."
+],
+[
+"point",
+"Next, Hamlet decides that he has to pretend too."
+],
+[
+"proof",
+"He tells his friends he may “put an antic disposition on” (1.5)."
+],
+[
+"why",
+"An “antic disposition” means acting mad. The words “put on” make madness sound like a costume."
+],
+[
+"link",
+"So Claudius's lie has now changed the one person who wanted the truth."
+],
+[
+"point",
+"Finally, it takes actors to bring out what really happened."
+],
+[
+"proof",
+"Hamlet plans that “the play 's the thing / Wherein I'll catch the conscience of the king” (2.2)."
+],
+[
+"why",
+"“Catch” sounds like a trap. The actors are only pretending, but they show the real crime, and Claudius stops the show."
+],
+[
+"link",
+"In Denmark, a made-up story is more honest than the king."
+],
+[
+"again",
+"In the end, one man's lie turns a whole court into actors."
+],
+[
+"matter",
+"Shakespeare warns us that when leaders hide the truth, everyone around them pays for it."
+]
+],
+"g": [
+"One lie spreads through a country",
+"Claudius smiles",
+"Hamlet acts mad",
+"The play tells the truth",
+"Everyone pays for a leader's lie"
+]
+},
+{
+"id": "ham-think",
+"k": "one",
+"b": "Hamlet",
+"q": "Is Hamlet's thinking a strength or a weakness?",
+"s": [
+[
+"book",
+"In Shakespeare's Hamlet, a prince is told to get revenge, and he can't stop thinking about it."
+],
+[
+"main",
+"Shakespeare shows that thinking can turn into a trap, by making Hamlet test the Ghost, freeze, and find peace only when he lets go."
+],
+[
+"point",
+"At first, Hamlet's thinking protects him."
+],
+[
+"proof",
+"He worries that the Ghost “May be the devil” (2.2)."
+],
+[
+"why",
+"He wants real proof before he kills a man, which is careful and fair."
+],
+[
+"link",
+"Here, his mind saves him from what could be a terrible mistake."
+],
+[
+"point",
+"Soon, though, thinking takes the place of doing."
+],
+[
+"proof",
+"He says that “conscience does make cowards of us all” (3.1)."
+],
+[
+"why",
+"By “conscience” he means thinking too much about what could go wrong. The word “cowards” shows he is ashamed of it."
+],
+[
+"link",
+"The same careful mind is now working against him."
+],
+[
+"point",
+"Only near the end does he find a balance."
+],
+[
+"proof",
+"Before his last duel, he says “the readiness is all” (5.2)."
+],
+[
+"why",
+"Being ready is not the same as having a perfect plan. He stops trying to control how things turn out."
+],
+[
+"link",
+"He can finally act, because he no longer needs to be certain."
+],
+[
+"again",
+"Hamlet's mind is both his gift and his trap."
+],
+[
+"matter",
+"The play suggests that nobody ever gets to be completely sure, and that waiting for it has a price."
+]
+],
+"g": [
+"Thinking can turn into a trap",
+"He tests the Ghost",
+"He freezes",
+"He gets ready and lets go",
+"Waiting to be sure has a price"
+]
+},
+{
+"id": "gat-past",
+"k": "one",
+"b": "The Great Gatsby",
+"q": "Why does Gatsby's dream fail?",
+"s": [
+[
+"book",
+"In F. Scott Fitzgerald's The Great Gatsby, a rich man throws huge parties to win back a woman he lost years ago."
+],
+[
+"main",
+"Fitzgerald shows that a dream built on the past can't last, by having Gatsby invent himself, refuse to let time move, and ask too much of Daisy."
+],
+[
+"point",
+"First, Gatsby builds a whole new person to go with his dream."
+],
+[
+"proof",
+"Nick says that he “sprang from his Platonic conception of himself” (ch. 6)."
+],
+[
+"why",
+"A “Platonic conception” is a perfect idea of something. James Gatz tries to become his own perfect idea."
+],
+[
+"link",
+"From the start, his life is built on something no real person can be."
+],
+[
+"point",
+"Next, he refuses to believe that time has passed."
+],
+[
+"proof",
+"When Nick tells him he can't repeat the past, he cries, “Why of course you can!” (ch. 6)."
+],
+[
+"why",
+"The words “of course” show that he isn't even wondering. To him it is simply a fact."
+],
+[
+"link",
+"He is chasing a moment that is already over."
+],
+[
+"point",
+"Finally, the real Daisy can't match the Daisy in his head."
+],
+[
+"proof",
+"When he pushes her to say she never loved Tom, she cries, “Oh, you want too much!” (ch. 7)."
+],
+[
+"why",
+"He is asking her to erase years of her own life, and she can't, because it wouldn't be true."
+],
+[
+"link",
+"His dream breaks when it finally meets a real person."
+],
+[
+"again",
+"Gatsby fails because the thing he wants is behind him, not ahead of him."
+],
+[
+"matter",
+"In the last line, Fitzgerald says we are all “borne back ceaselessly into the past” (ch. 9), so this is not only Gatsby's problem."
+]
+],
+"g": [
+"A dream built on the past can't last",
+"He invents himself",
+"He won't let time move",
+"He asks too much of Daisy",
+"We all get pulled back"
+]
+},
+{
+"id": "gat-rich",
+"k": "one",
+"b": "The Great Gatsby",
+"q": "What does Fitzgerald say about the very rich?",
+"s": [
+[
+"book",
+"F. Scott Fitzgerald's The Great Gatsby is full of beautiful houses, fast cars and people who never clean up after themselves."
+],
+[
+"main",
+"Fitzgerald shows that money protects people from the harm they do, through the valley of ashes, Daisy's voice, and the way Tom and Daisy leave."
+],
+[
+"point",
+"First, the valley of ashes shows who gets left out."
+],
+[
+"proof",
+"Nick describes “ash-grey men, who move dimly and already crumbling through the powdery air” (ch. 2)."
+],
+[
+"why",
+"The men are the same colour as the waste around them. “Crumbling” makes it sound like they are turning into ash too."
+],
+[
+"link",
+"The rich only pass through here on their way to somewhere fun."
+],
+[
+"point",
+"Next, money makes people look better than they are."
+],
+[
+"proof",
+"Gatsby says of Daisy, “Her voice is full of money” (ch. 7)."
+],
+[
+"why",
+"A voice is usually personal, but even hers sounds like wealth. It is hard to tell if he loves her or her world."
+],
+[
+"link",
+"Her charm hides how little she is willing to risk for him."
+],
+[
+"point",
+"Finally, Tom and Daisy walk away from three deaths."
+],
+[
+"proof",
+"Nick says they “smashed up things and creatures and then retreated back into their money” (ch. 9)."
+],
+[
+"why",
+"“Retreated” makes their money sound like a fort. They are safe inside it, and the people they hurt are not."
+],
+[
+"link",
+"Being rich doesn't make them better people. It only makes them safer."
+],
+[
+"again",
+"In this book, money works like a wall between people and the damage they cause."
+],
+[
+"matter",
+"Fitzgerald makes us ask who is still cleaning up after the rich today."
+]
+],
+"g": [
+"Money protects people from their own harm",
+"The valley of ashes",
+"Daisy's voice",
+"Tom and Daisy leave",
+"Who cleans up today?"
+]
+},
+{
+"id": "two-past",
+"k": "two",
+"b": "Hamlet + The Great Gatsby",
+"q": "Compare how the past controls Hamlet and Gatsby.",
+"s": [
+[
+"both",
+"Hamlet is a prince in Denmark and Gatsby is a self-made man in New York, but both are stuck on something they lost."
+],
+[
+"main",
+"Both books show the past taking over a life, but Hamlet is pushed by a duty while Gatsby is pulled by a wish."
+],
+[
+"idea",
+"In both books, the past sets the goal."
+],
+[
+"one",
+"The Ghost of Hamlet's father orders him, “remember me” (1.5)."
+],
+[
+"two",
+"Gatsby wants to “fix everything just the way it was before” (ch. 6)."
+],
+[
+"same",
+"The difference is that Hamlet is handed his goal, while Gatsby picks his own."
+],
+[
+"idea",
+"Both men hide who they are to reach it."
+],
+[
+"one",
+"Hamlet pretends to be mad and calls it “an antic disposition” (1.5)."
+],
+[
+"two",
+"James Gatz makes up “Jay Gatsby” and stays “faithful to the end” to him (ch. 6)."
+],
+[
+"same",
+"Hamlet can take his mask off, but Gatsby has turned into his."
+],
+[
+"idea",
+"Only one of them lets go."
+],
+[
+"one",
+"Before the duel, Hamlet accepts whatever comes: “the readiness is all” (5.2)."
+],
+[
+"two",
+"Gatsby never sees that his dream “was already behind him” (ch. 9)."
+],
+[
+"same",
+"Both men die, but only Hamlet has stopped fighting time."
+],
+[
+"again",
+"The past pushes one man and pulls the other, and it costs them both their lives."
+],
+[
+"matter",
+"Side by side, the books suggest that remembering isn't the danger. Letting a memory make every choice is."
+]
+],
+"g": [
+"The past takes over both lives",
+"The past sets the goal",
+"Both men wear a mask",
+"Only Hamlet lets go",
+"A memory shouldn't make every choice"
+]
+},
+{
+"id": "two-blame",
+"k": "two",
+"b": "Hamlet + The Great Gatsby",
+"q": "Compare how powerful people hide from blame.",
+"s": [
+[
+"both",
+"Claudius has a crown, and Tom and Daisy have money, and both use what they have to hide the harm they do."
+],
+[
+"main",
+"Both books show power being used as a hiding place, but Shakespeare drags the guilty into the open and Fitzgerald lets them leave town."
+],
+[
+"idea",
+"In both books, charm covers up harm."
+],
+[
+"one",
+"Hamlet learns from Claudius that someone can “smile, and smile, and be a villain” (1.5)."
+],
+[
+"two",
+"Daisy has a voice “full of money” (ch. 7), and it charms almost everyone who hears it."
+],
+[
+"same",
+"A smile and a voice do the same job. They stop people from looking closer."
+],
+[
+"idea",
+"But the guilty people see themselves differently."
+],
+[
+"one",
+"Alone, Claudius says, “O, my offence is rank it smells to heaven” (3.3)."
+],
+[
+"two",
+"Nick sees that what Tom had done “was, to him, entirely justified” (ch. 9)."
+],
+[
+"same",
+"Claudius knows he is wrong. Tom doesn't even wonder."
+],
+[
+"idea",
+"The biggest difference is how it ends."
+],
+[
+"one",
+"In front of the whole court, Laertes shouts that “the king's to blame” (5.2)."
+],
+[
+"two",
+"Tom and Daisy “let other people clean up the mess they had made” (ch. 9)."
+],
+[
+"same",
+"Shakespeare's villain is named and dies. Fitzgerald's rich people just move on."
+],
+[
+"again",
+"Both books show power hiding guilt, but only one of them shows it being caught."
+],
+[
+"matter",
+"Together, they leave us with a hard question: does the truth always come out, or only in plays?"
+]
+],
+"g": [
+"Power is a hiding place",
+"Charm covers harm",
+"Claudius knows, Tom doesn't wonder",
+"One is caught, one moves on",
+"Does the truth always come out?"
+]
+},
+{
+"id": "ref-lunch",
+"k": "reflect",
+"b": "made-up story",
+"q": "A time u saw someone left out",
+"s": [
+[
+"happened",
+"A new student was eating lunch alone, and I walked right past. I told myself they probably wanted some quiet."
+],
+[
+"teach",
+"The Church teaches that every person has dignity, because we are all made in the image of God. Jesus also tells us to love our neighbour as ourselves."
+],
+[
+"think",
+"I think I treated that student like part of the room instead of a person."
+],
+[
+"because",
+"Dignity doesn't depend on being popular or easy to talk to, so “they looked fine” was just my excuse. Next time I will say hi first."
+]
+],
+"g": [
+"I walked past someone alone",
+"Every person has dignity",
+"I treated them like part of the room",
+"Next time I say hi first"
+]
+},
+{
+"id": "ref-hoodie",
+"k": "reflect",
+"b": "made-up story",
+"q": "A choice that affected the earth",
+"s": [
+[
+"happened",
+"I bought a cheap hoodie, wore it twice and threw it out. It felt normal, because everyone I know does it."
+],
+[
+"teach",
+"The Church teaches that creation is a gift from God, and that we have to take care of it. Pope Francis calls the earth “our common home”."
+],
+[
+"think",
+"I think I was acting like the hoodie came from nowhere and went to nowhere."
+],
+[
+"because",
+"Someone made it, and somewhere it is still sitting in a pile. If the earth is a shared home, I left my mess in someone else's room. Next time I will fix it or give it away."
+]
+],
+"g": [
+"I threw out a hoodie",
+"Creation is a gift to look after",
+"I acted like it came from nowhere",
+"Next time I fix it or give it away"
+]
+}
+]

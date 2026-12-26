@@ -1,0 +1,1307 @@
+{
+ "book": "Hamlet",
+ "key": "hamlet",
+ "author": "William Shakespeare",
+ "themes": [
+  {
+   "id": "revenge",
+   "name": "Revenge"
+  },
+  {
+   "id": "doubt",
+   "name": "Doubt + waiting"
+  },
+  {
+   "id": "mad",
+   "name": "Madness"
+  },
+  {
+   "id": "death",
+   "name": "Death"
+  },
+  {
+   "id": "lies",
+   "name": "Lies + spying"
+  },
+  {
+   "id": "guilt",
+   "name": "Guilt"
+  },
+  {
+   "id": "love",
+   "name": "Love + women"
+  },
+  {
+   "id": "rot",
+   "name": "Rot"
+  },
+  {
+   "id": "fate",
+   "name": "Fate"
+  }
+ ],
+ "chars": [
+  "Hamlet",
+  "Claudius",
+  "Gertrude",
+  "Laertes",
+  "Ophelia",
+  "Polonius",
+  "Marcellus",
+  "Denmark",
+  "Ghost",
+  "Horatio"
+ ],
+ "quotes": [
+  {
+   "id": "ham-001",
+   "q": "A little more than kin, and less than kind.",
+   "who": "Hamlet",
+   "to": "the audience",
+   "act": 1,
+   "scene": 2,
+   "line": "1.2.66",
+   "themes": [
+    "lies",
+    "love"
+   ],
+   "about": [
+    "Hamlet",
+    "Claudius"
+   ],
+   "blank": [
+    "kin",
+    "kind"
+   ],
+   "easy": "We're family now, but there's no kindness.",
+   "shows": "Hamlet doesn't trust Claudius from the start."
+  },
+  {
+   "id": "ham-002",
+   "q": "all that lives must die, / Passing through nature to eternity.",
+   "who": "Gertrude",
+   "to": "Hamlet",
+   "act": 1,
+   "scene": 2,
+   "line": "1.2.73",
+   "themes": [
+    "death"
+   ],
+   "about": [
+    "Gertrude"
+   ],
+   "blank": [
+    "die",
+    "nature"
+   ],
+   "easy": "Everyone dies. It's normal.",
+   "shows": "Gertrude moves on from the king's death fast."
+  },
+  {
+   "id": "ham-003",
+   "q": "But I have that within which passeth show; / These but the trappings and the suits of woe.",
+   "who": "Hamlet",
+   "to": "Gertrude",
+   "act": 1,
+   "scene": 2,
+   "line": "1.2.87",
+   "themes": [
+    "lies",
+    "death"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "within",
+    "show",
+    "trappings"
+   ],
+   "easy": "My sadness is real. The black clothes are only the outside.",
+   "shows": "Hamlet's grief is deep. He cares about real vs fake."
+  },
+  {
+   "id": "ham-004",
+   "q": "O, that this too too solid flesh would melt",
+   "who": "Hamlet",
+   "to": "himself",
+   "act": 1,
+   "scene": 2,
+   "line": "1.2.131",
+   "themes": [
+    "death"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "solid",
+    "melt"
+   ],
+   "easy": "I wish my body would just disappear.",
+   "shows": "Hamlet is so sad he wants to stop existing.",
+   "note": "Ur book might say \"sullied\" or \"sallied\", not \"solid\"."
+  },
+  {
+   "id": "ham-005",
+   "q": "How weary, stale, flat and unprofitable, / Seem to me all the uses of this world!",
+   "who": "Hamlet",
+   "to": "himself",
+   "act": 1,
+   "scene": 2,
+   "line": "1.2.135",
+   "themes": [
+    "rot",
+    "death"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "weary",
+    "flat",
+    "world"
+   ],
+   "easy": "Everything feels boring and pointless.",
+   "shows": "Grief has drained the meaning out of life for Hamlet."
+  },
+  {
+   "id": "ham-006",
+   "q": "'tis an unweeded garden, / That grows to seed",
+   "who": "Hamlet",
+   "to": "himself",
+   "act": 1,
+   "scene": 2,
+   "line": "1.2.137",
+   "themes": [
+    "rot"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "unweeded",
+    "seed"
+   ],
+   "easy": "The world is a garden full of weeds.",
+   "shows": "Hamlet sees Denmark as something rotting with nobody caring for it."
+  },
+  {
+   "id": "ham-007",
+   "q": "Frailty, thy name is woman!",
+   "who": "Hamlet",
+   "to": "himself",
+   "act": 1,
+   "scene": 2,
+   "line": "1.2.148",
+   "themes": [
+    "love"
+   ],
+   "about": [
+    "Hamlet",
+    "Gertrude"
+   ],
+   "blank": [
+    "Frailty",
+    "woman"
+   ],
+   "easy": "Women are weak.",
+   "shows": "He's mad at his mom, so he blames all women."
+  },
+  {
+   "id": "ham-008",
+   "q": "Forward, not permanent, sweet, not lasting",
+   "who": "Laertes",
+   "to": "Ophelia",
+   "act": 1,
+   "scene": 3,
+   "line": "1.3.9",
+   "themes": [
+    "love"
+   ],
+   "about": [
+    "Laertes",
+    "Ophelia",
+    "Hamlet"
+   ],
+   "blank": [
+    "permanent",
+    "lasting"
+   ],
+   "easy": "His love is sweet, but it won't last.",
+   "shows": "Ophelia's family tells her how to feel about Hamlet."
+  },
+  {
+   "id": "ham-009",
+   "q": "This above all: to thine ownself be true",
+   "who": "Polonius",
+   "to": "Laertes",
+   "act": 1,
+   "scene": 3,
+   "line": "1.3.81",
+   "themes": [
+    "lies"
+   ],
+   "about": [
+    "Polonius"
+   ],
+   "blank": [
+    "true"
+   ],
+   "easy": "Be honest with yourself.",
+   "shows": "Irony: Polonius gives this advice, then spies on his own kids.",
+   "note": "Ur book might write \"thine own self\"."
+  },
+  {
+   "id": "ham-010",
+   "q": "I shall obey, my lord.",
+   "who": "Ophelia",
+   "to": "Polonius",
+   "act": 1,
+   "scene": 3,
+   "line": "1.3.140",
+   "themes": [
+    "love"
+   ],
+   "about": [
+    "Ophelia",
+    "Polonius"
+   ],
+   "blank": [
+    "obey"
+   ],
+   "easy": "I'll do what you say.",
+   "shows": "Ophelia has no power. Men make her choices."
+  },
+  {
+   "id": "ham-011",
+   "q": "Something is rotten in the state of Denmark.",
+   "who": "Marcellus",
+   "to": "Horatio",
+   "act": 1,
+   "scene": 4,
+   "line": "1.4.99",
+   "themes": [
+    "rot"
+   ],
+   "about": [
+    "Denmark"
+   ],
+   "blank": [
+    "rotten",
+    "Denmark"
+   ],
+   "easy": "Something is very wrong in this country.",
+   "shows": "The ghost is a sign of corruption at the top."
+  },
+  {
+   "id": "ham-012",
+   "q": "Revenge his foul and most unnatural murder.",
+   "who": "Ghost",
+   "to": "Hamlet",
+   "act": 1,
+   "scene": 5,
+   "line": "1.5.29",
+   "themes": [
+    "revenge"
+   ],
+   "about": [
+    "Ghost",
+    "Hamlet"
+   ],
+   "blank": [
+    "Revenge",
+    "unnatural"
+   ],
+   "easy": "Get revenge for my murder.",
+   "shows": "This order starts the whole plot and traps Hamlet."
+  },
+  {
+   "id": "ham-013",
+   "q": "The serpent that did sting thy father's life / Now wears his crown.",
+   "who": "Ghost",
+   "to": "Hamlet",
+   "act": 1,
+   "scene": 5,
+   "line": "1.5.44",
+   "themes": [
+    "lies",
+    "rot"
+   ],
+   "about": [
+    "Claudius"
+   ],
+   "blank": [
+    "serpent",
+    "crown"
+   ],
+   "easy": "The snake that killed me is now king.",
+   "shows": "Claudius is the hidden evil, like the snake in Eden."
+  },
+  {
+   "id": "ham-014",
+   "q": "one may smile, and smile, and be a villain",
+   "who": "Hamlet",
+   "to": "himself",
+   "act": 1,
+   "scene": 5,
+   "line": "1.5.113",
+   "themes": [
+    "lies"
+   ],
+   "about": [
+    "Claudius",
+    "Hamlet"
+   ],
+   "blank": [
+    "smile",
+    "smile",
+    "villain"
+   ],
+   "easy": "Someone can smile and still be evil.",
+   "shows": "Hamlet learns that looks can lie."
+  },
+  {
+   "id": "ham-015",
+   "q": "To put an antic disposition on",
+   "who": "Hamlet",
+   "to": "Horatio",
+   "act": 1,
+   "scene": 5,
+   "line": "1.5.190",
+   "themes": [
+    "mad",
+    "lies"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "antic",
+    "disposition"
+   ],
+   "easy": "I'm going to act crazy.",
+   "shows": "Hamlet plans to fake his madness."
+  },
+  {
+   "id": "ham-016",
+   "q": "The time is out of joint: O cursed spite, / That ever I was born to set it right!",
+   "who": "Hamlet",
+   "to": "Horatio, Marcellus",
+   "act": 1,
+   "scene": 5,
+   "line": "1.5.207",
+   "themes": [
+    "fate",
+    "revenge"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "time",
+    "joint",
+    "spite",
+    "right"
+   ],
+   "easy": "The world is broken and I hate that I have to fix it.",
+   "shows": "Hamlet doesn't want the job of revenge."
+  },
+  {
+   "id": "ham-017",
+   "q": "brevity is the soul of wit",
+   "who": "Polonius",
+   "to": "Claudius, Gertrude",
+   "act": 2,
+   "scene": 2,
+   "line": "2.2.96",
+   "themes": [
+    "lies"
+   ],
+   "about": [
+    "Polonius"
+   ],
+   "blank": [
+    "brevity",
+    "wit"
+   ],
+   "easy": "Smart people keep it short.",
+   "shows": "Irony: Polonius never stops talking."
+  },
+  {
+   "id": "ham-018",
+   "q": "Though this be madness, yet there is method in 't.",
+   "who": "Polonius",
+   "to": "the audience",
+   "act": 2,
+   "scene": 2,
+   "line": "2.2.221",
+   "themes": [
+    "mad"
+   ],
+   "about": [
+    "Hamlet",
+    "Polonius"
+   ],
+   "blank": [
+    "madness",
+    "method"
+   ],
+   "easy": "He sounds crazy, but it makes sense.",
+   "shows": "Hamlet's madness may be an act with a plan behind it."
+  },
+  {
+   "id": "ham-019",
+   "q": "there is nothing either good or bad, but thinking makes it so",
+   "who": "Hamlet",
+   "to": "Rosencrantz, Guildenstern",
+   "act": 2,
+   "scene": 2,
+   "line": "2.2.263",
+   "themes": [
+    "doubt"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "thinking"
+   ],
+   "easy": "Things are only good or bad because we think they are.",
+   "shows": "Hamlet lives in his head. His thoughts trap him."
+  },
+  {
+   "id": "ham-020",
+   "q": "What a piece of work is a man!",
+   "who": "Hamlet",
+   "to": "Rosencrantz, Guildenstern",
+   "act": 2,
+   "scene": 2,
+   "line": "2.2.317",
+   "themes": [
+    "death"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "work"
+   ],
+   "easy": "Humans are amazing.",
+   "shows": "He knows people are great, but he can't feel it anymore."
+  },
+  {
+   "id": "ham-021",
+   "q": "And yet, to me, what is this quintessence of dust?",
+   "who": "Hamlet",
+   "to": "Rosencrantz, Guildenstern",
+   "act": 2,
+   "scene": 2,
+   "line": "2.2.321",
+   "themes": [
+    "death"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "quintessence",
+    "dust"
+   ],
+   "easy": "To me, people are just fancy dust.",
+   "shows": "Hamlet's sadness ruins how he sees people."
+  },
+  {
+   "id": "ham-022",
+   "q": "Must, like a whore, unpack my heart with words",
+   "who": "Hamlet",
+   "to": "himself",
+   "act": 2,
+   "scene": 2,
+   "line": "2.2.596",
+   "themes": [
+    "doubt",
+    "revenge"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "whore",
+    "words"
+   ],
+   "easy": "All I do is talk about it.",
+   "shows": "Hamlet hates himself for talking and not acting."
+  },
+  {
+   "id": "ham-023",
+   "q": "the play's the thing / Wherein I'll catch the conscience of the king.",
+   "who": "Hamlet",
+   "to": "himself",
+   "act": 2,
+   "scene": 2,
+   "line": "2.2.615",
+   "themes": [
+    "guilt",
+    "lies"
+   ],
+   "about": [
+    "Hamlet",
+    "Claudius"
+   ],
+   "blank": [
+    "thing",
+    "conscience"
+   ],
+   "easy": "I'll use a play to see if the king is guilty.",
+   "shows": "Hamlet wants proof before he acts."
+  },
+  {
+   "id": "ham-024",
+   "q": "How smart a lash that speech doth give my conscience!",
+   "who": "Claudius",
+   "to": "the audience",
+   "act": 3,
+   "scene": 1,
+   "line": "3.1.58",
+   "themes": [
+    "guilt"
+   ],
+   "about": [
+    "Claudius"
+   ],
+   "blank": [
+    "smart",
+    "conscience"
+   ],
+   "easy": "Ouch, that made me feel guilty.",
+   "shows": "First proof for us that Claudius feels guilt."
+  },
+  {
+   "id": "ham-025",
+   "q": "To be, or not to be, that is the question",
+   "who": "Hamlet",
+   "to": "himself",
+   "act": 3,
+   "scene": 1,
+   "line": "3.1.64",
+   "themes": [
+    "death",
+    "doubt"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "be",
+    "be",
+    "question"
+   ],
+   "easy": "Should I live or die?",
+   "shows": "Hamlet thinks hard about life, death and pain.",
+   "note": "Ur book might end this with a colon."
+  },
+  {
+   "id": "ham-026",
+   "q": "Whether 'tis nobler in the mind to suffer / The slings and arrows of outrageous fortune",
+   "who": "Hamlet",
+   "to": "himself",
+   "act": 3,
+   "scene": 1,
+   "line": "3.1.65",
+   "themes": [
+    "doubt"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "nobler",
+    "suffer",
+    "fortune"
+   ],
+   "easy": "Is it better to just take the pain?",
+   "shows": "He is stuck between putting up with it and fighting back."
+  },
+  {
+   "id": "ham-027",
+   "q": "The undiscover'd country from whose bourn / No traveller returns",
+   "who": "Hamlet",
+   "to": "himself",
+   "act": 3,
+   "scene": 1,
+   "line": "3.1.87",
+   "themes": [
+    "death"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "undiscover'd",
+    "traveller"
+   ],
+   "easy": "Death is a place nobody comes back from.",
+   "shows": "Fear of the unknown keeps people alive, and stuck."
+  },
+  {
+   "id": "ham-028",
+   "q": "Thus conscience does make cowards of us all",
+   "who": "Hamlet",
+   "to": "himself",
+   "act": 3,
+   "scene": 1,
+   "line": "3.1.91",
+   "themes": [
+    "doubt"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "conscience",
+    "cowards"
+   ],
+   "easy": "Thinking too much makes us scared.",
+   "shows": "Overthinking stops Hamlet from acting."
+  },
+  {
+   "id": "ham-029",
+   "q": "Get thee to a nunnery",
+   "who": "Hamlet",
+   "to": "Ophelia",
+   "act": 3,
+   "scene": 1,
+   "line": "3.1.131",
+   "themes": [
+    "love"
+   ],
+   "about": [
+    "Hamlet",
+    "Ophelia"
+   ],
+   "blank": [
+    "nunnery"
+   ],
+   "easy": "Go live in a convent.",
+   "shows": "He pushes Ophelia away and hurts her."
+  },
+  {
+   "id": "ham-030",
+   "q": "O, what a noble mind is here o'erthrown!",
+   "who": "Ophelia",
+   "to": "herself",
+   "act": 3,
+   "scene": 1,
+   "line": "3.1.163",
+   "themes": [
+    "mad",
+    "love"
+   ],
+   "about": [
+    "Ophelia",
+    "Hamlet"
+   ],
+   "blank": [
+    "noble",
+    "mind"
+   ],
+   "easy": "His great mind is broken.",
+   "shows": "Ophelia believes the madness is real. She misses who he was."
+  },
+  {
+   "id": "ham-031",
+   "q": "Madness in great ones must not unwatch'd go.",
+   "who": "Claudius",
+   "to": "Polonius",
+   "act": 3,
+   "scene": 1,
+   "line": "3.1.202",
+   "themes": [
+    "mad",
+    "lies"
+   ],
+   "about": [
+    "Claudius",
+    "Hamlet"
+   ],
+   "blank": [
+    "Madness",
+    "unwatch'd"
+   ],
+   "easy": "Powerful people who go mad must be watched.",
+   "shows": "Claudius is scared of Hamlet, so he spies on him."
+  },
+  {
+   "id": "ham-032",
+   "q": "Give me that man / That is not passion's slave",
+   "who": "Hamlet",
+   "to": "Horatio",
+   "act": 3,
+   "scene": 2,
+   "line": "3.2.72",
+   "themes": [
+    "doubt"
+   ],
+   "about": [
+    "Hamlet",
+    "Horatio"
+   ],
+   "blank": [
+    "passion's",
+    "slave"
+   ],
+   "easy": "I like people who stay in control of their feelings.",
+   "shows": "Hamlet admires Horatio for being calm. He isn't."
+  },
+  {
+   "id": "ham-033",
+   "q": "The lady protests too much, methinks.",
+   "who": "Gertrude",
+   "to": "Hamlet",
+   "act": 3,
+   "scene": 2,
+   "line": "3.2.227",
+   "themes": [
+    "lies",
+    "love"
+   ],
+   "about": [
+    "Gertrude"
+   ],
+   "blank": [
+    "lady",
+    "protests"
+   ],
+   "easy": "She's trying too hard. I don't buy it.",
+   "shows": "Irony: the play is really about Gertrude."
+  },
+  {
+   "id": "ham-034",
+   "q": "do you think I am easier to be played on than a pipe?",
+   "who": "Hamlet",
+   "to": "Guildenstern",
+   "act": 3,
+   "scene": 2,
+   "line": "3.2.361",
+   "themes": [
+    "lies"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "played",
+    "pipe"
+   ],
+   "easy": "You think you can play me like a flute?",
+   "shows": "Hamlet knows his friends are using him."
+  },
+  {
+   "id": "ham-035",
+   "q": "I will speak daggers to her, but use none",
+   "who": "Hamlet",
+   "to": "himself",
+   "act": 3,
+   "scene": 2,
+   "line": "3.2.387",
+   "themes": [
+    "revenge",
+    "love"
+   ],
+   "about": [
+    "Hamlet",
+    "Gertrude"
+   ],
+   "blank": [
+    "daggers",
+    "use"
+   ],
+   "easy": "I'll hurt her with words, not a knife.",
+   "shows": "His words are weapons, but he sets a limit."
+  },
+  {
+   "id": "ham-036",
+   "q": "O, my offence is rank it smells to heaven",
+   "who": "Claudius",
+   "to": "himself",
+   "act": 3,
+   "scene": 3,
+   "line": "3.3.39",
+   "themes": [
+    "guilt",
+    "rot"
+   ],
+   "about": [
+    "Claudius"
+   ],
+   "blank": [
+    "offence",
+    "rank",
+    "heaven"
+   ],
+   "easy": "My crime stinks so bad heaven can smell it.",
+   "shows": "Claudius admits it. He killed his brother."
+  },
+  {
+   "id": "ham-037",
+   "q": "May one be pardon'd and retain the offence?",
+   "who": "Claudius",
+   "to": "himself",
+   "act": 3,
+   "scene": 3,
+   "line": "3.3.59",
+   "themes": [
+    "guilt"
+   ],
+   "about": [
+    "Claudius"
+   ],
+   "blank": [
+    "pardon'd",
+    "retain"
+   ],
+   "easy": "Can I be forgiven if I keep what I stole?",
+   "shows": "He feels guilty but won't give up the crown or Gertrude."
+  },
+  {
+   "id": "ham-038",
+   "q": "Now might I do it pat, now he is praying",
+   "who": "Hamlet",
+   "to": "himself",
+   "act": 3,
+   "scene": 3,
+   "line": "3.3.76",
+   "themes": [
+    "revenge",
+    "doubt"
+   ],
+   "about": [
+    "Hamlet",
+    "Claudius"
+   ],
+   "blank": [
+    "pat",
+    "praying"
+   ],
+   "easy": "I could kill him right now.",
+   "shows": "Hamlet has the perfect chance, and waits."
+  },
+  {
+   "id": "ham-039",
+   "q": "My words fly up, my thoughts remain below",
+   "who": "Claudius",
+   "to": "himself",
+   "act": 3,
+   "scene": 3,
+   "line": "3.3.100",
+   "themes": [
+    "guilt",
+    "lies"
+   ],
+   "about": [
+    "Claudius"
+   ],
+   "blank": [
+    "words",
+    "thoughts"
+   ],
+   "easy": "I say the prayer, but I don't mean it.",
+   "shows": "Irony: the prayer failed, so Hamlet could have killed him."
+  },
+  {
+   "id": "ham-040",
+   "q": "Thou turn'st mine eyes into my very soul",
+   "who": "Gertrude",
+   "to": "Hamlet",
+   "act": 3,
+   "scene": 4,
+   "line": "3.4.98",
+   "themes": [
+    "guilt"
+   ],
+   "about": [
+    "Gertrude"
+   ],
+   "blank": [
+    "eyes",
+    "soul"
+   ],
+   "easy": "You make me look at what I've done.",
+   "shows": "Hamlet makes Gertrude face her guilt."
+  },
+  {
+   "id": "ham-041",
+   "q": "I must be cruel, only to be kind",
+   "who": "Hamlet",
+   "to": "Gertrude",
+   "act": 3,
+   "scene": 4,
+   "line": "3.4.194",
+   "themes": [
+    "love",
+    "revenge"
+   ],
+   "about": [
+    "Hamlet",
+    "Gertrude"
+   ],
+   "blank": [
+    "cruel",
+    "kind"
+   ],
+   "easy": "I'm being harsh to help you.",
+   "shows": "Hamlet excuses how badly he treats her."
+  },
+  {
+   "id": "ham-042",
+   "q": "your fat king and your lean beggar is but variable service, two dishes, but to one table",
+   "who": "Hamlet",
+   "to": "Claudius",
+   "act": 4,
+   "scene": 3,
+   "line": "4.3.26",
+   "themes": [
+    "death"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "fat",
+    "lean",
+    "table"
+   ],
+   "easy": "Kings and beggars both get eaten by worms.",
+   "shows": "Death makes everyone equal. It's also a threat."
+  },
+  {
+   "id": "ham-043",
+   "q": "How all occasions do inform against me, / And spur my dull revenge!",
+   "who": "Hamlet",
+   "to": "himself",
+   "act": 4,
+   "scene": 4,
+   "line": "4.4.34",
+   "themes": [
+    "revenge",
+    "doubt"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "occasions",
+    "dull"
+   ],
+   "easy": "Everything keeps reminding me I'm too slow.",
+   "shows": "Hamlet is ashamed that he still hasn't acted."
+  },
+  {
+   "id": "ham-044",
+   "q": "My thoughts be bloody, or be nothing worth!",
+   "who": "Hamlet",
+   "to": "himself",
+   "act": 4,
+   "scene": 4,
+   "line": "4.4.68",
+   "themes": [
+    "revenge"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "thoughts",
+    "bloody"
+   ],
+   "easy": "From now on I only think about revenge.",
+   "shows": "A turning point. He decides to act."
+  },
+  {
+   "id": "ham-045",
+   "q": "When sorrows come, they come not single spies / But in battalions.",
+   "who": "Claudius",
+   "to": "Gertrude",
+   "act": 4,
+   "scene": 5,
+   "line": "4.5.80",
+   "themes": [
+    "death"
+   ],
+   "about": [
+    "Claudius",
+    "Ophelia"
+   ],
+   "blank": [
+    "sorrows",
+    "spies",
+    "battalions"
+   ],
+   "easy": "Bad things come all at once.",
+   "shows": "One murder has started a chain of deaths."
+  },
+  {
+   "id": "ham-046",
+   "q": "I dare damnation.",
+   "who": "Laertes",
+   "to": "Claudius",
+   "act": 4,
+   "scene": 5,
+   "line": "4.5.142",
+   "themes": [
+    "revenge"
+   ],
+   "about": [
+    "Laertes"
+   ],
+   "blank": [
+    "damnation"
+   ],
+   "easy": "I'll go to hell for this.",
+   "shows": "Laertes is a foil. He acts fast, Hamlet waits."
+  },
+  {
+   "id": "ham-047",
+   "q": "There's rosemary, that's for remembrance",
+   "who": "Ophelia",
+   "to": "Laertes",
+   "act": 4,
+   "scene": 5,
+   "line": "4.5.191",
+   "themes": [
+    "mad",
+    "love"
+   ],
+   "about": [
+    "Ophelia"
+   ],
+   "blank": [
+    "rosemary",
+    "remembrance"
+   ],
+   "easy": "This flower is for remembering.",
+   "shows": "Losing her dad and Hamlet breaks Ophelia. Her madness is real."
+  },
+  {
+   "id": "ham-048",
+   "q": "To cut his throat i' the church.",
+   "who": "Laertes",
+   "to": "Claudius",
+   "act": 4,
+   "scene": 7,
+   "line": "4.7.139",
+   "themes": [
+    "revenge"
+   ],
+   "about": [
+    "Laertes"
+   ],
+   "blank": [
+    "throat",
+    "church"
+   ],
+   "easy": "I'd kill him even in a church.",
+   "shows": "Laertes has no limits. Hamlet wouldn't kill Claudius while he prayed."
+  },
+  {
+   "id": "ham-049",
+   "q": "Her clothes spread wide; / And, mermaid-like, awhile they bore her up",
+   "who": "Gertrude",
+   "to": "Laertes, Claudius",
+   "act": 4,
+   "scene": 7,
+   "line": "4.7.190",
+   "themes": [
+    "death",
+    "mad"
+   ],
+   "about": [
+    "Ophelia"
+   ],
+   "blank": [
+    "clothes",
+    "mermaid-like"
+   ],
+   "easy": "Her clothes held her up in the water for a bit.",
+   "shows": "Ophelia's death sounds beautiful and helpless."
+  },
+  {
+   "id": "ham-050",
+   "q": "Alas, poor Yorick! I knew him, Horatio: a fellow of infinite jest",
+   "who": "Hamlet",
+   "to": "Horatio",
+   "act": 5,
+   "scene": 1,
+   "line": "5.1.181",
+   "themes": [
+    "death"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "Yorick",
+    "jest"
+   ],
+   "easy": "I knew this guy. He was so funny.",
+   "shows": "Holding the skull, Hamlet sees that everyone ends up like this."
+  },
+  {
+   "id": "ham-051",
+   "q": "I loved Ophelia: forty thousand brothers / Could not, with all their quantity of love, / Make up my sum.",
+   "who": "Hamlet",
+   "to": "Laertes",
+   "act": 5,
+   "scene": 1,
+   "line": "5.1.275",
+   "themes": [
+    "love"
+   ],
+   "about": [
+    "Hamlet",
+    "Ophelia"
+   ],
+   "blank": [
+    "loved",
+    "forty",
+    "quantity"
+   ],
+   "easy": "I loved her more than 40,000 brothers could.",
+   "shows": "He says it only after she's dead."
+  },
+  {
+   "id": "ham-052",
+   "q": "There's a divinity that shapes our ends",
+   "who": "Hamlet",
+   "to": "Horatio",
+   "act": 5,
+   "scene": 2,
+   "line": "5.2.10",
+   "themes": [
+    "fate"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "divinity",
+    "ends"
+   ],
+   "easy": "A higher power decides how things turn out.",
+   "shows": "Hamlet stops fighting and starts trusting fate."
+  },
+  {
+   "id": "ham-053",
+   "q": "there's a special providence in the fall of a sparrow.",
+   "who": "Hamlet",
+   "to": "Horatio",
+   "act": 5,
+   "scene": 2,
+   "line": "5.2.213",
+   "themes": [
+    "fate"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "providence",
+    "sparrow"
+   ],
+   "easy": "Even a small bird's death is part of a plan.",
+   "shows": "He now accepts that God is in charge."
+  },
+  {
+   "id": "ham-054",
+   "q": "the readiness is all",
+   "who": "Hamlet",
+   "to": "Horatio",
+   "act": 5,
+   "scene": 2,
+   "line": "5.2.216",
+   "themes": [
+    "fate",
+    "death"
+   ],
+   "about": [
+    "Hamlet"
+   ],
+   "blank": [
+    "readiness",
+    "all"
+   ],
+   "easy": "Being ready is what matters.",
+   "shows": "Hamlet finally accepts death. Big change from Act 3."
+  },
+  {
+   "id": "ham-055",
+   "q": "I am justly kill'd with mine own treachery.",
+   "who": "Laertes",
+   "to": "Osric",
+   "act": 5,
+   "scene": 2,
+   "line": "5.2.317",
+   "themes": [
+    "revenge",
+    "guilt"
+   ],
+   "about": [
+    "Laertes"
+   ],
+   "blank": [
+    "justly",
+    "treachery"
+   ],
+   "easy": "My own trick killed me and I deserve it.",
+   "shows": "Revenge destroys the person who wants it."
+  },
+  {
+   "id": "ham-056",
+   "q": "The rest is silence.",
+   "who": "Hamlet",
+   "to": "Horatio",
+   "act": 5,
+   "scene": 2,
+   "line": "5.2.374",
+   "themes": [
+    "death"
+   ],
+   "about": [
+    "Hamlet",
+    "Horatio"
+   ],
+   "blank": [
+    "rest",
+    "silence"
+   ],
+   "easy": "It's over.",
+   "shows": "All his thinking and talking ends here."
+  },
+  {
+   "id": "ham-057",
+   "q": "Now cracks a noble heart. Good night sweet prince",
+   "who": "Horatio",
+   "to": "Hamlet",
+   "act": 5,
+   "scene": 2,
+   "line": "5.2.375",
+   "themes": [
+    "death",
+    "love"
+   ],
+   "about": [
+    "Horatio",
+    "Hamlet"
+   ],
+   "blank": [
+    "noble",
+    "heart",
+    "prince"
+   ],
+   "easy": "A good heart breaks. Goodbye, prince.",
+   "shows": "Horatio reminds us Hamlet was a good person.",
+   "note": "Ur book might have a comma: \"Good night, sweet prince\"."
+  }
+ ]
+}

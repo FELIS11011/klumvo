@@ -1,0 +1,14 @@
+/* phones only: quick checks + extra practice. the question starts higher: paws in one row that swipes, count + "saves by itself" on one line, no paw key.
+   !important is needed, fuzz.css sizes the paws with it too */
+@media(max-width:700px){
+.mt:has(>.paws){gap:10px;grid-template-columns:minmax(0,1fr)}
+#app .mt .paws.paws{display:flex!important;flex-wrap:nowrap;align-items:center;gap:0!important;min-width:0;overflow:auto hidden!important;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -16px;padding:0 10px}
+.mt .paws.paws::-webkit-scrollbar{display:none}
+/* the button is big, the drawing in it stays small */
+#app .mt .paws.paws .paw.paw.paw{flex:0 0 44px;width:44px!important;height:48px!important;margin:0;background-size:30px 30px!important;background-position:center!important;background-repeat:no-repeat!important}
+#app .mt .paws.paws .paw.paw.paw.cur{background-size:42px 42px!important}
+.mt .pwk.pwk{flex-wrap:nowrap;align-items:center;justify-content:space-between;margin:0}
+.mt .pwk>.k-ok,.mt .pwk>.k-miss,.mt .pwk>.k-no{display:none}
+}
+/* English > Presentations: the hub has its own .pr{white-space:nowrap}, so no line in here could wrap. all sizes, laptops too */
+.en>.pr{white-space:normal}

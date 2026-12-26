@@ -1,0 +1,135 @@
+/* kin unit 3: from-zero lessons + little machines. needs lessons/engine (PRO.sims, PRO.kit, PRO.fig) */
+{const {V,slider,loop,calm,INK,SKN}=PRO.kit,F=PRO.fig,
+tx=(x,y,t,s=22,f=INK,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="Fredoka,Nunito,sans-serif" font-weight="600" font-size="${s}" fill="${f}">${t}</text>`,
+box=(x,y,w,h,c,r=18)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`,
+arr=(x,y,X,Y,c,w=9)=>{const a=Math.atan2(Y-y,X-x),p=(d)=>`${(X-22*Math.cos(a+d)).toFixed(1)} ${(Y-22*Math.sin(a+d)).toFixed(1)}`;return `<path d="M${x} ${y}L${X} ${Y}M${p(.6)}L${X} ${Y}L${p(-.6)}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`},
+man=(x,y,c='#7f88bd',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-78" r="17" fill="${SKN}"/><path d="M0 -50V-22" stroke="${c}" stroke-width="28" stroke-linecap="round"/><path d="M-8 -12V22M8 -12V22" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><path d="M-14 -50L-26 -22M14 -50L26 -22" stroke="${SKN}" stroke-width="9" stroke-linecap="round"/></g>`,
+btn=(d,t,on)=>`<button class="ka-tool chip${on?' sel':''}" data-p="${d}" aria-pressed="${!!on}">${t}</button>`,
+RED='#c0697a',BLU='#4f93b8',GRN='#6fae83',YEL='#d9b04f',GR='#c9cbe0',ground=(y=230)=>`<path d="M20 ${y}H440" stroke="${GR}" stroke-width="8" stroke-linecap="round"/>`;
+PRO.sims({
+/* a = F / m */
+kinSled(el,done){let m=100,f=200;const go=()=>{const a=f/m,ok=Math.abs(a-6)<.01;el.querySelector('.kd').innerHTML=V(460,230,ground(196)+box(210,m>50?96:142,120,m>50?92:46,'#a9d0b3',12)+tx(270,m>50?150:173,m+' kg',26)+arr(205-f/5,150,200,150,RED,12)+tx(100,112,f+' N',26,RED)+tx(230,46,`${f} ÷ ${m} = ${a} m/s²`,30));
+  el.querySelector('.sim-t').innerHTML=ok?'<b>6 m/s²!</b> More push speeds it up more. More mass slows that down.':'Make it speed up by <b>6 m/s²</b>. Try the push and the mass.';el.querySelectorAll('[data-p]').forEach(b=>{const on=+b.dataset.p==m;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});if(ok)done()};
+ el.innerHTML='<div class="kd"></div><p class="sim-t"></p>'+slider('push',100,600,200,50)+`<div class="mt-row">${btn(50,'50 kg sled')}${btn(100,'100 kg sled')}</div>`;const r=el.querySelector('input');r.oninput=()=>{f=+r.value;go()};el.onclick=e=>{const b=e.target.closest('[data-p]');if(b){m=+b.dataset.p;go()}};go()},
+/* what is in the middle? */
+kinLever(el,done){let c=0;const hit={},C=[null,['F','A','R','A teeter-totter, or nodding ur head.','Axis'],['A','R','F','A wheelbarrow, or going up on ur toes.','Resistance'],['A','F','R','A shovel, or bending ur elbow.','Force']],K={A:INK,F:RED,R:BLU};
+ const go=()=>{const q=C[c||1],X=[70,c==3?170:230,390];let s=box(50,130,360,16,'#d9c6a0',8);if(c)q.slice(0,3).forEach((k,i)=>{const x=X[i];s+=k=='A'?`<path d="M${x} 148l-30 48h60z" fill="${INK}"/>`+tx(x,232,'A axis'):k=='R'?box(x-30,72,60,56,BLU,10)+tx(x,60,'R load'):(c==1?arr(x,60,x,122,RED,11)+tx(x,44,'F force'):arr(x,212,x,154,RED,11)+tx(x,244,'F force'))});
+  el.innerHTML=V(460,256,s)+`<p class="sim-t">${c?`<b>${['','1st','2nd','3rd'][c]} class: ${q[4]} in the middle.</b> ${q[3]}`:'Tap a class. Look at the middle.'}</p><div class="mt-row">${[1,2,3].map(k=>btn(k,['','1st','2nd','3rd'][k],k==c)).join('')}</div>`;if(Object.keys(hit).length==3)done()};go();
+ el.onclick=e=>{const b=e.target.closest('[data-p]');if(b){c=+b.dataset.p;hit[c]=1;go()}}},
+/* longer force arm, less force */
+kinArm(el,done){el.innerHTML='<div class="kd"></div><p class="sim-t"></p>'+slider('close',10,80,10,5);el.querySelector('.sim-l').insertAdjacentHTML('beforeend','<span>far from hinge</span>');const r=el.querySelector('input');
+ const go=()=>{const d=r.value/100,f=Math.round(24/d),x=70+d*400,L=Math.min(110,f*.45+20),ok=f<=40;el.querySelector('.kd').innerHTML=V(460,250,box(70,140,340,18,'#d9c6a0',8)+`<circle cx="70" cy="149" r="17" fill="${INK}"/>`+tx(70,198,'hinge')+arr(x,132-L+(-6),x,132,RED,11)+tx(Math.min(x+14,330),44,f+' N',30,RED,'start')+`<path d="M70 176H${x}" stroke="${BLU}" stroke-width="5"/>`+tx(Math.max(150,Math.min(340,(70+x)/2+60)),226,`${d.toFixed(2)} m`,24,BLU));
+  el.querySelector('.sim-t').innerHTML=ok?`<b>Now ${f} N is enough.</b> A longer arm means less force for the same turn.`:'The door needs <b>24 N·m</b> to turn. Find where <b>40 N</b> or less is enough.';if(ok)done()};r.oninput=go;go()},
+/* tuck = faster */
+kinSpin(el,done){const hit={};el.innerHTML='<div class="kd"></div><p class="sim-t"></p>'+slider('open',0,100,0);el.querySelector('.sim-l').insertAdjacentHTML('beforeend','<span>tucked</span>');const r=el.querySelector('input');let ang=0,last=0;
+ const draw=()=>{const k=r.value/100,L=78-46*k;el.querySelector('.kd').innerHTML=V(460,280,`<g transform="rotate(${ang.toFixed(1)} 230 150)"><path d="M230 150L230 ${150+L+20}" stroke="${INK}" stroke-width="24" stroke-linecap="round"/><path d="M230 ${150-L*.7}V150" stroke="#7f88bd" stroke-width="36" stroke-linecap="round"/><circle cx="230" cy="${150-L*.7-36}" r="20" fill="${SKN}"/><path d="M230 ${150-L*.6}L${230+L*.8} ${150-L*.6+30*k}" stroke="${SKN}" stroke-width="13" stroke-linecap="round"/></g>`+tx(90,44,(1+2*k).toFixed(1)+' spins/s',26))};
+ const go=()=>{const k=r.value/100;if(k>.9)hit.t=1;if(k<.1&&hit.t)hit.o=1;el.querySelector('.sim-t').innerHTML=k>.9?'<b>Tucked: spins faster.</b> Now open up again to land.':hit.o?'<b>Open: spins slower.</b> The angular momentum never changed.':'Slide to tuck in.';draw();if(hit.o)done()};r.oninput=go;go();
+ if(!calm())loop(el,t=>{const d=last?Math.min(50,t-last):0;last=t;ang=(ang+d*.12*(1+2*r.value/100))%360;draw()})},
+/* lean until the line leaves the base */
+kinLean(el,done){let w=0;const hit={};el.innerHTML='<div class="kd"></div><p class="sim-t"></p>'+slider('straight',0,100,0)+`<div class="mt-row">${btn(0,'feet together')}${btn(1,'feet apart')}</div>`;el.querySelector('.sim-l').insertAdjacentHTML('beforeend','<span>lean</span>');const r=el.querySelector('input');
+ const go=()=>{const k=r.value/100,h=w?70:24,g=230+k*58,tip=g>230+h,cy=w?128:112;if(tip&&!w)hit.a=1;if(!tip&&w&&k>.9)hit.b=1;
+  el.querySelector('.kd').innerHTML=V(460,280,ground(236)+box(230-h,240,h*2,16,GRN,8)+tx(230,278,'base',20)+`<path d="M${230-h+8} 230L230 172L${230+h-8} 230" stroke="${INK}" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 170L${230+k*92} ${cy-28}" stroke="#7f88bd" stroke-width="36" stroke-linecap="round"/><circle cx="${230+k*112}" cy="${cy-64}" r="21" fill="${SKN}"/><path d="M${g} ${cy+14}V262" stroke="${RED}" stroke-width="5" stroke-dasharray="10 8"/><circle cx="${g}" cy="${cy+14}" r="10" fill="${RED}" stroke="#fff" stroke-width="3"/>`+(tip?tx(110,60,'tips over!',28,RED):tx(110,60,'steady',28,'#4c8a62')));
+  el.querySelector('.sim-t').innerHTML=hit.a&&hit.b?'<b>Wider base = harder to tip.</b> The red line stayed inside the green.':tip?'<b>The red line left the base.</b> Now put the feet apart and lean the same.':hit.a?'Feet apart, then lean all the way.':'Feet together. Lean until it tips.';el.querySelectorAll('[data-p]').forEach(b=>{const on=+b.dataset.p==w;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});if(hit.a&&hit.b)done()};
+ r.oninput=go;el.onclick=e=>{const b=e.target.closest('[data-p]');if(b){w=+b.dataset.p;go()}};go()},
+/* same impulse, more time */
+kinLand(el,done){el.innerHTML='<div class="kd"></div><p class="sim-t"></p>'+slider('stiff legs',5,40,5);el.querySelector('.sim-l').insertAdjacentHTML('beforeend','<span>bend knees</span>');const r=el.querySelector('input');
+ const go=()=>{const t=r.value/100,k=(t-.05)/.35,f=Math.round(200/t),ok=f<=600;el.querySelector('.kd').innerHTML=V(460,270,ground(236)+`<path d="M130 226L${130+34*k} ${194+10*k}L130 ${160+26*k}" stroke="${INK}" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M130 ${156+26*k}V${106+30*k}" stroke="#7f88bd" stroke-width="34" stroke-linecap="round"/><circle cx="130" cy="${66+30*k}" r="21" fill="${SKN}"/>`+box(290,40,60,190,'#e3e5f1',16)+box(290,230-190*f/4000,60,190*f/4000,ok?GRN:RED,12)+tx(320,28,f+' N',26)+tx(320,262,'force on ur legs',20)+tx(200,28,t.toFixed(2)+' s',26));
+  el.querySelector('.sim-t').innerHTML=ok?'<b>Soft landing.</b> More time, less force. Same impulse.':'Land with <b>600 N</b> or less.';if(ok)done()};r.oninput=go;go()},
+/* smaller shape, less drag */
+kinTuck(el,done){el.innerHTML='<div class="kd"></div><p class="sim-t"></p>'+slider('sit up',0,100,0);el.querySelector('.sim-l').insertAdjacentHTML('beforeend','<span>tuck down</span>');const r=el.querySelector('input');
+ const go=()=>{const k=r.value/100,ok=k>.9,hx=250+50*k,hy=66+58*k;el.querySelector('.kd').innerHTML=V(460,250,`<circle cx="160" cy="196" r="38" fill="none" stroke="${INK}" stroke-width="7"/><circle cx="300" cy="196" r="38" fill="none" stroke="${INK}" stroke-width="7"/><path d="M160 196L210 146L282 146L300 196M210 146L232 196" stroke="${RED}" stroke-width="7" fill="none"/><path d="M200 138L${hx-14} ${hy+30}" stroke="#7f88bd" stroke-width="28" stroke-linecap="round"/><path d="M${hx-14} ${hy+32}L286 142M202 142L232 172L226 200" stroke="${SKN}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${hx}" cy="${hy}" r="18" fill="${SKN}"/>`+[0,1,2,3,4].filter(i=>i>=Math.round(3*k)).map(i=>arr(430,58+i*30,360,58+i*30,BLU,7)).join('')+tx(76,40,'drag',22)+box(24,54,104,24,'#e3e5f1',12)+box(24,54,104-64*k,24,ok?GRN:YEL,12));
+  el.querySelector('.sim-t').innerHTML=ok?'<b>Less body facing the wind.</b> That cuts profile drag.':'Get the drag bar as low as u can.';if(ok)done()};r.oninput=go;go()}
+});
+const push=F(460,240,ground(200)+box(24,40,26,160,'#b9bfe0',6)+man(150,176,'#6fae83',1.3)+arr(124,120,62,120,RED)+arr(196,120,270,120,BLU)+tx(94,96,'push',22,RED)+tx(300,96,'u go this way',22,BLU),'a person pushes a wall left and moves right'),
+scale=F(460,220,box(30,30,190,150,'#e3f0e6')+box(240,30,190,150,'#dfe6f2')+tx(125,72,'mass',26)+tx(125,116,'how much of u',20)+tx(125,152,'kg',26)+tx(335,72,'weight',26)+tx(335,116,'Earth’s pull',20)+tx(335,152,'N',26)+tx(230,210,'weight = mass × 9.8',24),'mass is in kilograms, weight is in newtons, weight equals mass times 9.8'),
+arms=F(460,230,box(40,110,380,16,'#d9c6a0',8)+`<path d="M60 128l-26 42h52z" fill="${INK}"/>`+arr(160,190,160,134,RED,11)+box(360,56,56,52,BLU,10)+tx(388,44,'R')+tx(190,190,'F',24,RED)+`<path d="M60 90H160" stroke="${RED}" stroke-width="5"/><path d="M60 214H388" stroke="${BLU}" stroke-width="5"/>`+tx(110,78,'FA',22,RED)+tx(280,204,'RA',22,BLU)+tx(60,200,'A'),'a 3rd class lever: force arm from axis to force is short, resistance arm from axis to load is long'),
+ball=F(460,230,`<circle cx="230" cy="120" r="46" fill="#ecd38c" stroke="${INK}" stroke-width="5"/><path transform="translate(460 0) scale(-1 1)" d="M204 104A30 30 0 0 1 258 106M258 106l4-20M258 106l-19-5" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>`+arr(400,60,300,60,BLU)+arr(400,180,330,180,BLU)+tx(230,40,'fast air, low pressure',22,BLU)+tx(230,218,'slow air, high pressure',22)+arr(120,150,120,80,RED,11)+tx(76,122,'curve',22,RED),'a spinning ball curves toward the side with fast air and low pressure');
+PRO.unit('kin|3',{sets:['kin-u3'],px:{},rub:{},bl:{},lessons:{
+'11a':{of:'11',t:'Watching how u move',sum:['Quantitative = numbers. Qualitative = watching','Kinematics = motion. Kinetics = forces','Internal = inside ur body. External = outside'],steps:[
+ {t:'mc',g:1,q:'Guess: a coach has no tools, only eyes. Can they still study ur movement?',a:'yes',w:['no','only on video']},
+ {t:'see',h:'Physics + body',b:'<b>Biomechanics</b> uses physics to explain how the body moves. It looks at forces and what they do.'},
+ {t:'see',h:'2 ways to study a move',b:'<b>Quantitative</b>: measure it with tech. U get numbers.<br><b>Qualitative</b>: watch it and describe it.'},
+ {t:'sort',q:'Quantitative or qualitative?',b:['quantitative','qualitative'],m:[['jump height of 42 cm',0],['“ur knees go in”',1],['a force plate',0],['a teacher watching',1]],y:'Quantity = numbers. Quality = how it looks.'},
+ {t:'sort',q:'Is this a plus of measuring, or a plus of watching?',b:['measuring','watching'],m:[['cheap and quick',1],['exact',0],['works on any field',1],['sees tiny details',0]],y:'Measuring is exact but slow and expensive.'},
+ {t:'see',h:'2 words that look the same',b:'<b>Kinematics</b> = the <b>motion</b>: time, distance, speed.<br><b>Kinetics</b> = the <b>forces</b> that cause it, in newtons (N).'},
+ {t:'sort',q:'Kinematics or kinetics?',b:['kinematics','kinetics'],m:[['a swim time of 58 s',0],['a push of 700 N',1],['running at 8 m/s',0],['how hard the foot hits the ground',1]],y:'kineMatics = Motion. kinEtics = forcE.'},
+ {t:'see',h:'Forces from inside and outside',b:'<b>Internal</b> = made inside the body, like a muscle pull. <b>External</b> = from outside.',p:'forces',hi:['Air resistance','Ground force','Gravity','Friction']},
+ {t:'sort',q:'Internal or external force?',b:['internal','external'],m:[['quads pull on the shin',0],['wind',1],['bone presses on bone',0],['gravity',1],['a tackle',1]],y:'If it comes from ur own muscles, bones or joints, it is internal.'},
+ {t:'mc',q:'Which one is kinetic data?',a:'600 N on the pedals',w:['12 km in 30 minutes','a 2 m long jump'],y:'Newtons measure force, so it is kinetics.'},
+ {t:'type',q:'Which part of biomechanics describes only motion, not forces?',a:'kinematics|kinematic',ok:['kinematics','kinematic','kinimatics'],no:['kinetics','statics','biomechanics'],y:'The m is for motion.'}]},
+'11b':{of:'11',t:'Newton’s 3 laws',sum:['1st: things keep doing what they do','2nd: F = m × a','3rd: push something, it pushes back'],steps:[
+ {t:'mc',g:1,q:'Guess: same speed, which is harder to stop: a bowling ball or a tennis ball?',a:'the bowling ball',w:['the tennis ball','they are the same']},
+ {t:'see',h:'Mass is not weight',b:'<b>Mass</b> is the same everywhere. <b>Weight</b> is the force of gravity on it.',svg:scale},
+ {t:'type',q:'What does a 50 kg person weigh on Earth, in N? Use g = 9.8.',a:'#490',ok:['490','490 N','490 newtons'],no:['50','5.1','59.8'],y:'W = m × g = 50 × 9.8 = 490 N.'},
+ {t:'see',h:'1st law: keep going',b:'Things stay still, or keep moving the same way, until a <b>net outside force</b> changes that. This is <b>inertia</b>.'},
+ {t:'mc',q:'Who has the most inertia?',a:'a 120 kg lineman',w:['a 45 kg gymnast','a 70 kg runner'],y:'More mass = more inertia.'},
+ {t:'sim',s:'kinSled',h:'2nd law: F = m × a',b:'Slide the push. Swap the sled.'},
+ {t:'see',h:'Watch me do one',b:'A 60 kg skater pushes with 300 N. Air pushes back with 60 N.',wk:['Net force: 300 − 60 = 240 N','a = F ÷ m','240 ÷ 60 = <b>4.0 m/s²</b>']},
+ {t:'type',q:'All u: 80 kg player, 500 N push, 100 N of friction. What is the acceleration in m/s²?',a:'#5',ok:['5','5.0','5 m/s²'],no:['6.25','7.5','400'],y:'500 − 100 = 400 N. Then 400 ÷ 80 = 5.0 m/s².'},
+ {t:'see',h:'3rd law: it pushes back',b:'Every force has an <b>equal</b> force in the <b>opposite</b> direction, on the <b>other</b> object.',svg:push},
+ {t:'mc',q:'The 2 forces in the 3rd law are equal. Why don’t they cancel out?',a:'they act on different objects',w:['one is a bit bigger','one comes a bit later'],y:'One force is on the wall. The other is on u.'},
+ {t:'sort',q:'Which of Newton’s laws is it?',b:['1st','2nd','3rd'],m:[['a curling stone keeps gliding',0],['a lighter bike speeds up faster',1],['u push the ice back, u go forward',2],['u keep going when the bus stops',0]],y:'1st = inertia, 2nd = F = ma, 3rd = push back.'},
+ {t:'type',q:'The 1st law has a one-word name for not wanting to change motion. What is it?',a:'inertia',ok:['inertia','inertea','law of inertia'],no:['gravity','momentum','friction'],y:'More mass gives more of it.'}]},
+'11c':{of:'11',t:'Levers in ur body',sum:['ARF: what is in the middle?','1st = Axis, 2nd = Resistance, 3rd = Force','3rd is the most common in the body: speed + range'],steps:[
+ {t:'mc',g:1,q:'Guess: in ur arm, what is the bar of the lever?',a:'the bone',w:['the muscle','the skin']},
+ {t:'see',h:'3 parts of a lever',b:'<b>A</b>xis = the point it turns on (a joint). <b>R</b>esistance = the load. <b>F</b>orce = the pull (a muscle).',p:'torque',hi:['Axis','Resistance (weight of box)','Force (back muscles)']},
+ {t:'match',q:'In a body lever, what does each job?',m:[['Bone','the bar'],['Joint','the axis'],['Muscle','the force'],['A dumbbell','the resistance']],y:'Bones are bars, joints are where they turn.'},
+ {t:'sim',s:'kinLever',h:'What is in the middle?',b:'Remember <b>ARF</b>: 1st, 2nd, 3rd.'},
+ {t:'match',q:'What is in the middle of each lever class?',m:[['1st class','axis'],['2nd class','resistance'],['3rd class','force']],y:'A, R, F in that order.'},
+ {t:'sort',q:'Which lever class is this tool?',b:['1st','2nd','3rd'],m:[['teeter-totter',0],['wheelbarrow',1],['shovel',2],['crowbar',0],['fishing rod',2]],y:'Find the middle part first.'},
+ {t:'see',h:'All 3 on the body',b:'Head = 1st. Toes = 2nd. Elbow = 3rd.',p:'levers-body',hi:['1st class lever','2nd class lever','3rd class lever']},
+ {t:'match',q:'What is each lever class good at?',m:[['1st','balance'],['2nd','force'],['3rd','speed and range']],y:'2nd class always wins on force. 3rd class always wins on speed.'},
+ {t:'see',h:'2 arms',b:'<b>Force arm</b> (FA) = axis to force. <b>Resistance arm</b> (RA) = axis to load.',svg:arms},
+ {t:'sort',q:'Which arm is longer: force arm or resistance arm?',b:['force arm','resistance arm'],m:[['2nd class lever',0],['3rd class lever',1],['wheelbarrow',0],['elbow bend',1]],y:'2nd: the load is in the middle, so FA is longer. 3rd is the other way.'},
+ {t:'type',q:'U bend ur knee. Is that a 1st, 2nd or 3rd class lever?',a:'3rd|third|#3|3rd class|class 3',ok:['3rd','third','3','3rd class'],no:['1st','2nd','second'],y:'The muscle pulls between the joint and the load.'}]},
+'11d':{of:'11',t:'Torque + lever math',sum:['Torque = force × distance from the axis','Longer force arm = less force needed','F × FA = R × RA'],steps:[
+ {t:'mc',g:1,q:'Guess: where is it easiest to push a door open?',a:'far from the hinge',w:['next to the hinge','in the middle']},
+ {t:'sim',s:'kinArm',h:'Push the door',b:'Slide where u push. Watch the force.'},
+ {t:'see',h:'Turning power = torque',b:'<b>Torque = force × distance</b> from the axis. The unit is <b>N·m</b>.'},
+ {t:'see',h:'Watch me do one',b:'U pull a wrench with 80 N, 0.25 m from the bolt.',wk:['Torque = force × distance','80 × 0.25 = <b>20 N·m</b>']},
+ {t:'type',q:'All u: 50 N of force, 0.60 m from the axis. What is the torque in N·m?',a:'#30',ok:['30','30 N·m','30 Nm'],no:['83','50.6','300'],y:'50 × 0.60 = 30 N·m.'},
+ {t:'see',h:'When a lever is balanced',b:'Both sides turn equally hard:<br><b>F × FA = R × RA</b><br>Need F? <b>F = R × RA ÷ FA</b>'},
+ {t:'see',h:'Watch me do one',b:'U hold 40 N in ur hand, 0.30 m from ur elbow. The biceps pulls 0.05 m from it.',wk:['F = R × RA ÷ FA','40 × 0.30 = 12','12 ÷ 0.05 = <b>240 N</b>']},
+ {t:'type',q:'Now finish this one: 60 N held 0.32 m from the elbow. Biceps at 0.04 m. Force in N?',wk:['60 × 0.32 = 19.2','19.2 ÷ 0.04 = ?'],a:'#480',ok:['480','480 N','480.0'],no:['19.2','0.77','7.5'],y:'480 N, that is 8 times the load. The arm is 8 times shorter.'},
+ {t:'mc',q:'Ur biceps pulls much harder than the weight in ur hand. What do u get back?',a:'speed and range at the hand',w:['less work to do','a heavier hand'],y:'A small muscle move makes a big, fast hand move.'},
+ {t:'type',q:'All u: 600 N load, 0.40 m from the wheel. Handles 1.20 m from the wheel. Force in N?',a:'#200',ok:['200','200 N','200 newtons'],no:['1800','288','240'],y:'600 × 0.40 ÷ 1.20 = 200 N. Less than the load, because FA is longer.'},
+ {t:'sort',q:'Will u need more force or less force?',b:['more','less'],m:[['hold the shovel closer to the axis',0],['longer wheelbarrow handles',1],['the load moves farther out',0],['bring the dumbbell closer to ur elbow',1]],y:'Longer force arm helps u. Longer resistance arm works against u.'},
+ {t:'type',q:'What is the word for the turning effect of a force?',a:'torque|moment|moment of force',ok:['torque','torqe','moment of force'],no:['impulse','inertia','friction'],y:'Torque = force × distance from the axis.'}]},
+'11e':{of:'11',t:'7 rules for moving well',sum:['Max force = ALL joints. Max speed = joints IN ORDER','Impulse = force × time','Tuck = spin faster'],steps:[
+ {t:'mc',g:1,q:'Guess: in a baseball throw, what moves first?',a:'the hips',w:['the wrist','the elbow']},
+ {t:'see',h:'7 rules in 4 groups',b:'<b>1</b> stability. <b>2 and 3</b> maximum effort.<br><b>4 and 5</b> moving in a line. <b>6 and 7</b> spinning.'},
+ {t:'see',h:'Rules 2 and 3: go all out',b:'<b>Maximum force</b>: use every joint that can help.<br><b>Maximum velocity</b>: use the joints in order, big to small.'},
+ {t:'order',q:'Throw a ball. Which part goes first, to last?',o:['hips','trunk','shoulder','elbow','wrist'],y:'Each one starts when the last one is fastest, so the speed adds up.'},
+ {t:'sim',s:'kinLand',h:'Rule 4: impulse',b:'<b>Impulse = force × time.</b> U jump down. Slide to bend ur knees.'},
+ {t:'type',q:'A foot pushes a ball with 400 N for 0.02 s. What is the impulse in N·s?',a:'#8',ok:['8','8 N·s','8.0'],no:['20000','400.02','80'],y:'400 × 0.02 = 8 N·s.'},
+ {t:'mc',q:'Rule 5 is direction. U want to jump up. Which way do u push?',a:'down',w:['up','forward'],y:'U move the opposite way to ur push. That is Newton’s 3rd law.'},
+ {t:'sort',q:'Rule 6: does the ball spin?',b:['it spins','no spin'],m:[['kick it off centre',0],['hit it right through the middle',1],['brush the side of it',0],['push straight at its centre',1]],y:'A force that misses the centre of mass makes torque.'},
+ {t:'sim',s:'kinSpin',h:'Rule 7: spinning in the air',b:'Slide to tuck, then open up.'},
+ {t:'mc',q:'A gymnast needs one more flip before landing. What helps?',a:'tuck in tighter',w:['open the arms wide','push on the air'],y:'Smaller shape, faster spin.'},
+ {t:'match',q:'Which rule is each one using?',m:[['Wrestler crouches low','stability'],['Jump with hips, knees, ankles','maximum force'],['Whip-like pitch','maximum velocity'],['Skater pulls arms in','angular momentum']],y:'All joints = force. In order = velocity.'},
+ {t:'type',q:'Force × time is called...',a:'impulse',ok:['impulse','impulce','the impulse'],no:['torque','momentum','inertia'],y:'More impulse = a bigger change in velocity.'}]},
+'11f':{of:'11',t:'Motion + balance',sum:['Linear = line. Angular = turn. General = both','U tip when the line of gravity leaves the base','Low, wide and centred = stable'],steps:[
+ {t:'mc',g:1,q:'Guess: which is harder to push over?',a:'someone low with wide feet',w:['someone tall on 1 foot','someone on their toes']},
+ {t:'see',h:'3 kinds of motion',b:'<b>Linear</b>: all of u goes the same way. <b>Angular</b>: u turn around an axis. <b>General</b>: both at once.',p:'motion-types',hi:['Linear motion','Angular motion','General motion (linear + angular)']},
+ {t:'sort',q:'Linear, angular or general motion?',b:['linear','angular','general'],m:[['bobsled on a straight track',0],['a skater’s spin on the spot',1],['a cartwheel across the mat',2],['running, legs swinging',2]],y:'Most sport moves are general.'},
+ {t:'match',q:'Where did the force go?',m:[['Through the centre of mass','linear motion'],['Missed the centre of mass','angular motion'],['A bit of both','general motion']],y:'Missing the centre makes torque, so it turns.'},
+ {t:'see',h:'3 things for balance',b:'<b>Base of support</b>: the area under ur feet. <b>Line of gravity</b>: straight down from ur <b>centre of gravity</b>.',p:'balance',hi:['Centre of gravity','Line of gravity','Base of support']},
+ {t:'label',q:'Tap each part of balance',p:'balance',a:['Centre of gravity','Line of gravity','Base of support'],y:'The line starts at the centre and falls into the base.'},
+ {t:'sim',s:'kinLean',h:'Tip the person over',b:'Lean, then try again with the feet apart.'},
+ {t:'sort',q:'More stable or less stable?',b:['more','less'],m:[['bend ur knees',0],['stand on tiptoes',1],['spread ur feet',0],['more mass',0],['lift ur arms up high',1]],y:'Low, wide, heavy and centred is stable.'},
+ {t:'mc',q:'Why would a swimmer lean forward on the start block?',a:'less stable = faster start',w:['more stable = safer','it cuts the drag'],y:'If ur line of gravity is at the edge, it takes very little to go.'},
+ {t:'sort',q:'Static or dynamic equilibrium?',b:['static','dynamic'],m:[['holding a handstand',0],['coasting at a steady speed',1],['a goalie standing still',0],['skiing straight, same speed',1]],y:'Static = at rest. Dynamic = moving at a constant velocity.'},
+ {t:'type',q:'The area under and between ur feet is called ur base of ___.',a:'support|suport',ok:['support','suport','base of support'],no:['gravity','balance','mass'],y:'Keep the line of gravity inside it.'}]},
+'11g':{of:'11',t:'Air, water + fixing mistakes',sum:['Surface drag = skin. Profile drag = shape','Spin makes a ball curve: Magnus effect','Observe, analyze, correct. Earliest mistake first'],steps:[
+ {t:'mc',g:1,q:'Guess: why do cyclists bend down so low?',a:'less air hits them',w:['to see the road','to rest their arms']},
+ {t:'sim',s:'kinTuck',h:'Beat the wind',b:'Slide to tuck the rider.'},
+ {t:'see',h:'2 kinds of drag',b:'<b>Surface drag</b>: air or water rubs on ur skin or suit.<br><b>Profile drag</b>: comes from ur shape and size facing forward.'},
+ {t:'sort',q:'Which drag does it cut?',b:['surface drag','profile drag'],m:[['a smooth suit',0],['crouching on skis',1],['a pointy helmet',1],['shaving legs for swimming',0]],y:'Smooth = surface. Small shape = profile.'},
+ {t:'see',h:'Why a ball curves',b:'A spinning ball drags air around. One side gets <b>fast air and low pressure</b>, and the ball curves that way. This is the <b>Magnus effect</b>.',svg:ball},
+ {t:'mc',q:'A spinning soccer ball curves toward the side with...',a:'lower pressure',w:['higher pressure','slower air'],y:'Fast air = low pressure. The ball gets pushed there.'},
+ {t:'see',h:'Fix a mistake in 3 steps',b:'<b>Observe</b> it. <b>Analyze</b> why. <b>Correct</b> 1 or 2 things.'},
+ {t:'order',q:'A coach helps u with ur serve. Put it in order',o:['Watch it live or on video','Find the cause','Fix 1 or 2 things','Watch it again'],y:'Observe, analyze, correct, then check.'},
+ {t:'sort',q:'Is the cause of the mistake mental or physical?',b:['mental','physical'],m:[['scared of the ball',0],['weak shoulder',1],['lost focus',0],['an old bad habit in the swing',1]],y:'Mental needs a different fix than physical.'},
+ {t:'mc',q:'The run-up, the jump and the landing are all wrong. What do u fix first?',a:'the run-up',w:['the landing','all of them at once'],y:'The earliest mistake often causes the later ones.'},
+ {t:'type',q:'The effect that makes a spinning ball curve is named after a person. What is it called?',a:'magnus|magnes|magnus effect',ok:['magnus','Magnus effect','magnes effect'],no:['newton','bernoulli','drag'],y:'Think of a curveball or a banana kick.'}]}
+}})}

@@ -2,7 +2,7 @@
    What people may see is decided by the database, not here. Nothing in this file is secret. */
 (function(){
 'use strict';
-var VERSION='2026-12-26b';                 /* date of the privacy + rules pages. new date = everyone is asked again */
+var VERSION='2026-12-26d';                 /* date of the privacy + rules pages. new date = everyone is asked again */
 var URL_='https://xcdwbsxovjyoooqqemmy.supabase.co', KEY='sb_publishable_yPaNIcGe-pakXOuGumL2QQ__lQi2bB5';
 
 /* uploads open through a private link that works for a few minutes */
@@ -23,6 +23,10 @@ try{var tk=JSON.parse(localStorage.getItem('sb-xcdwbsxovjyoooqqemmy-auth-token')
 function words(e){
   var c=String((e&&(e.code||e.error_code))||''),m=String((e&&e.message)||e||'');
   if(c==='user_banned'||/banned/i.test(m))return 'This account is closed. Email us if you think that is a mistake.';
+  if(c==='invalid_credentials')return 'Wrong email or password. Used Google before? Use Google.';
+  if(c==='user_already_exists'||c==='email_exists')return 'That email already has an account. Log in, or use Google.';
+  if(c==='weak_password')return 'Use 8 or more characters, with letters and numbers.';
+  if(c==='signup_disabled'||c==='email_provider_disabled')return "Email accounts aren't open right now. Use Google instead.";
   if(c==='otp_expired'||/expired|invalid or has/i.test(m))return 'That link is too old or was already used. Get a new one.';
   if(/code verifier|flow_state|bad_code_verifier/i.test(c+' '+m))return 'Open the link in the same browser you asked for it in, or get a new one.';
   if(c==='email_address_not_authorized')return "Email links aren't working right now. Use Google instead.";
@@ -66,6 +70,41 @@ async function agree(o){
   var d=bad(await sb.from('profiles').update(row).eq('id',me.id).select('agreed_version,agreed_at,improve_ok').single());
   Object.assign(me,d);return me;
 }
+/* ---- Google's own button: Google talks to this site directly, so its screen names this site and not the database ---- */
+var GID='316005661592-5djb3enge75kha7n8tcgulgg1f5qq4k7.apps.googleusercontent.com',gsi=null,gNow=null;   /* public, not a secret */
+function loadGoogle(){return gsi=gsi||new Promise(function(ok,no){
+  var s=document.createElement('script'),t=setTimeout(function(){no(new Error('slow'))},8000);
+  s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=function(){clearTimeout(t);window.google&&google.accounts?ok(google.accounts.id):no(new Error('blocked'))};
+  s.onerror=function(){clearTimeout(t);no(new Error('blocked'))};document.head.appendChild(s)}).catch(function(e){gsi=null;throw e})}
+async function sha(t){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t))),function(b){return('0'+b.toString(16)).slice(-2)}).join('')}
+/* logged in without leaving the page: load it again so everything starts as this person */
+function comeIn(){if(/^#(login|signup)?$/.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search);location.reload()}
+async function googleButton(el,o){
+  o=o||{};
+  try{
+    var g=await loadGoogle(),nonce=Array.from(crypto.getRandomValues(new Uint8Array(16)),function(b){return('0'+b.toString(16)).slice(-2)}).join('');
+    gNow={el:el,o:o};
+    g.initialize({client_id:GID,nonce:await sha(nonce),ux_mode:'popup',auto_select:false,callback:async function(a){
+      var now=gNow,r=await sb.auth.signInWithIdToken({provider:'google',token:a.credential,nonce:nonce}).catch(function(e){return{error:e}});
+      if(!r.error)return comeIn();
+      if(now.o.onError)now.o.onError(words(r.error));
+      googleButton(now.el,now.o)}});                        /* a try uses up the one-time number, so make a new button */
+    el.textContent='';
+    g.renderButton(el,{type:'standard',theme:'outline',size:'large',shape:'pill',logo_alignment:'center',text:o.text||'continue_with',width:Math.max(200,Math.min(400,Math.round(o.width||el.clientWidth||300))),
+      click_listener:function(){keepAgree(o.agree?{agree:o.agree()}:null)}});
+    return true;
+  }catch(e){console.warn('fwllis: Google button not loaded, use fw.login()');return false}
+}
+/* ---- email + password. the password goes straight to the login server and is never kept here ---- */
+function mailOf(m){return String(m||'').trim().toLowerCase()}
+function out(r,next){return r.error?{error:words(r.error),next:''}:{error:'',next:next||''}}
+function okMail(m){return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(mailOf(m))}
+var MAILS=['gmail.com','hotmail.com','hotmail.ca','outlook.com','live.com','live.ca','yahoo.com','yahoo.ca','icloud.com','me.com','msn.com','rogers.com','bell.net','sympatico.ca','proton.me','mail.com','ymail.com','email.com','gmx.com','aol.com'];
+/* how many slips apart two words are. two swapped letters count as one */
+function slips(a,b){var d=[],i,j;for(i=0;i<=a.length;i++){d[i]=[i];for(j=1;j<=b.length;j++)d[i][j]=i?Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1),i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]?d[i-2][j-2]+1:99):j}return d[a.length][b.length]}
+function mailTip(m){m=mailOf(m);var at=m.lastIndexOf('@');if(at<1)return'';var who=m.slice(0,at),d=m.slice(at+1).replace(/,/g,'.').replace(/\.+$/,'');
+  if(MAILS.indexOf(d)>=0)return d===m.slice(at+1)?'':who+'@'+d;
+  var best='',n=3;MAILS.forEach(function(x){var k=slips(d,x);if(k<n&&k<=(x.length>8?2:1)){n=k;best=x}});return best?who+'@'+best:''}
 var ready=(async function(){
   try{
     if(link){var r=await sb.auth.verifyOtp(link);if(r.error)loginError=words(r.error)}
@@ -88,7 +127,7 @@ async function need(){await ready;if(!me)throw fail('not_logged_in');return me}
 var fw=window.fw={
   version:VERSION,
   ready:ready,                                             /* resolves to me() or null */
-  me:function(){return me},                                /* {id,name,owner,passes,asked,agreed_version,agreed_at,improve_ok,status,reason,offline} */
+  me:function(){return me},                                /* {id,name,owner,proven,passes,asked,agreed_version,agreed_at,improve_ok,status,reason,offline} */
   refresh:async function(){await loadMe();tell();return me},
   onChange:function(f){subs.push(f)},
   loginError:function(){return loginError},                /* '' or one sentence to show on the login page */
@@ -96,6 +135,25 @@ var fw=window.fw={
   /* agree: {improve:true/false} when the first box was ticked on the sign-up page. leave out on the login page */
   login:async function(o){keepAgree(o);var r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:back()}});return r.error?words(r.error):''},
   emailLink:async function(mail,o){keepAgree(o);var r=await sb.auth.signInWithOtp({email:String(mail).trim(),options:{emailRedirectTo:back()}});return r.error?words(r.error):''},
+  /* puts Google's button in el. gives false when it can't load (ad blocker, school filter): show your own button with fw.login() then.
+     o: {width, text:'continue_with'|'signup_with'|'signin_with', agree:function(){return {improve:true/false}} on the sign-up page only, onError:function(sentence){}} */
+  googleButton:googleButton,
+  /* a likely typo in the address: gives the fixed address to offer ("did you mean ...?"), or '' */
+  mailTip:mailTip,
+  /* all of these give {error:'' or one sentence, next:'' or 'code'}. 'code' = ask for the 8 numbers from the email */
+  signUp:async function(mail,pass,o){if(!okMail(mail))return{error:'Check the email address.',next:''};keepAgree(o);
+    var r=await sb.auth.signUp({email:mailOf(mail),password:pass});
+    if(!r.error&&!r.data.session)return{error:"Email accounts aren't open right now. Use Google instead.",next:''};
+    if(!r.error)comeIn();return out(r)},
+  logIn:async function(mail,pass){keepAgree();var r=await sb.auth.signInWithPassword({email:mailOf(mail),password:pass});if(!r.error)comeIn();return out(r)},
+  /* forgot password: forgot(mail), then resetCode(mail,numbers), then newPassword(pass).
+     the same first two steps prove an address for someone who asks for a pass (ask() gives the error code 'prove_email'), then call refresh() */
+  forgot:async function(mail){return out(await sb.auth.resetPasswordForEmail(mailOf(mail)),'code')},
+  resetCode:async function(mail,c){var r=await sb.auth.verifyOtp({email:mailOf(mail),token:String(c||'').replace(/\D/g,''),type:'recovery'});
+    if(r.error)return{error:r.error.code==='otp_expired'||r.error.status===403?'That code is wrong or too old. Check it, or get a new one.':words(r.error),next:''};
+    await sb.rpc('prove_email');return{error:'',next:''}},
+  newPassword:async function(pass){var r=await sb.auth.updateUser({password:pass});if(r.error&&r.error.code!=='same_password')return out(r);
+    await sb.auth.signOut({scope:'others'});comeIn();return{error:'',next:''}},
   logout:async function(){await sb.auth.signOut({scope:'local'});me=null;location.reload()},
   agree:async function(o){await need();return agree(o)},
   setImprove:async function(on){await need();Object.assign(me,bad(await sb.from('profiles').update({improve_ok:!!on}).eq('id',me.id).select('improve_ok').single()));return me.improve_ok},
@@ -103,10 +161,11 @@ var fw=window.fw={
   /* a locked address, like link('github'). '' when this person may not have it */
   link:async function(name){await need();var d=bad(await sb.from('links').select('url').eq('name',String(name)).maybeSingle());return d?d.url:''},
   /* asking for a pass */
-  ask:async function(pass){await need();var r=await sb.from('access_requests').insert({pass:pass});if(r.error&&r.error.code!=='23505')throw r.error;if(me.asked.indexOf(pass)<0)me.asked.push(pass);return true},
+  ask:async function(pass){await need();var r=await sb.from('access_requests').insert({pass:pass});if(r.error&&r.error.code==='23502')throw fail('prove_email',r.error);if(r.error&&r.error.code!=='23505')throw r.error;if(me.asked.indexOf(pass)<0)me.asked.push(pass);return true},
   /* owner only from here. for everyone else the database answers with nothing or an error */
   requests:async function(){return bad(await sb.from('access_requests').select('id,name,email,pass,created_at').eq('status','waiting').order('created_at'))},
   answer:async function(id,yes){return bad(await sb.rpc('answer_request',{request_id:id,yes:!!yes}))},
+  myUsers:async function(){return bad(await sb.rpc('my_users'))},      /* {today,people:[{email,joined,last,secs,status}],days,weeks,use}. the database refuses everyone but the owner */
   people:async function(){return bad(await sb.from('access').select('email,name,passes').order('created_at'))},
   setPasses:async function(mail,name,passes){var row={email:String(mail).trim().toLowerCase(),passes:passes};if(name)row.name=name;bad(await sb.from('access').upsert(row));return true},
   removePerson:async function(mail){bad(await sb.from('access').delete().eq('email',String(mail).trim().toLowerCase()));return true},
@@ -114,6 +173,52 @@ var fw=window.fw={
   ownerFile:async function(name){return bad(await sb.storage.from('private').download(name))},   /* a Blob */
   ownerUrl:async function(name,secs){return bad(await sb.storage.from('private').createSignedUrl(name,secs||3600)).signedUrl}
 };
+
+/* ---- time on the site. only for people who are logged in and agreed to this version, only while the page is on screen and used in the last 3 minutes.
+   the server decides who it is and how much really counts. lessons are added up for everyone together, never saved per person.
+   English and Religion send only the course, because a title there can be someone's own words ---- */
+var clock={seen:0,tick:Date.now(),at:null,secs:0,all:0,opened:false,stay:0},tok='',courses=null,hooked=null;
+sb.auth.onAuthStateChange(function(ev,s){tok=s&&s.access_token||''});
+function used(){clock.seen=Date.now()}
+function listen(w){['pointerdown','pointermove','keydown','wheel','touchstart','scroll'].forEach(function(n){w.addEventListener(n,used,{passive:true,capture:true})})}
+function place(){
+  var no={c:'',i:'',l:''};
+  try{
+    var f=document.querySelector('.studyf'),w=f&&f.contentWindow;if(!w)return no;
+    if(hooked!==w.document){hooked=w.document;listen(w)}
+    var h=w.fwHub;if(!h||!h.sub||!h.where)return no;
+    var c=h.sub();if(!courses&&h.subs)courses=h.subs().map(function(x){return x[0]});
+    if(!c||!courses||courses.indexOf(c)<0)return no;
+    var p=h.where().split(', '),s=p[0],id=p[1]||'';if(/^(eng|rel)/.test(c))return{c:c,i:'',l:''};
+    if(/^(les|learn|play)$/.test(s)&&/^[\w-]+\|[\w-]+$/.test(id))return{c:c,i:id,l:s==='play'?'':p.slice(2).join(', ').replace(/, (question|card) \d+$/,'')};
+    if(s==='mat'&&/^[a-z0-9-]+-u\d+[a-z]?(#\d)?$/.test(id)&&/^\w+$/.test(p[2]||''))return{c:c,i:id+'/'+p[2],l:p.slice(3).join(', ').replace(/, (question|card) \d+$/,'')};
+    return{c:c,i:'',l:''};
+  }catch(_){return no}
+}
+function counts(){return !!me&&!me.offline&&!me.owner&&me.status==='ok'&&me.agreed_version===VERSION}
+function send(last){
+  var a=clock.at,n=Math.floor(clock.secs),stay=clock.stay===1;
+  if(!a||!tok||!counts()||(n<1&&!clock.opened&&!stay))return;
+  var open=clock.opened;clock.secs-=n;clock.opened=false;if(stay)clock.stay=2;
+  try{fetch(URL_+'/rest/v1/rpc/count_time',{method:'POST',keepalive:!!last,headers:{apikey:KEY,authorization:'Bearer '+tok,'content-type':'application/json'},
+    body:JSON.stringify({p_secs:n,p_course:a.c,p_item:a.i,p_label:a.l,p_opened:open,p_stayed:stay})}).catch(function(){})}catch(_){}
+}
+function tick(){
+  var now=Date.now(),gone=Math.min(10,(now-clock.tick)/1000);clock.tick=now;
+  if(!counts()){clock.secs=0;return}
+  var p=place(),a=clock.at;
+  if(!a||a.c!==p.c||a.i!==p.i){                              /* moved to another lesson. under 3 seconds = only passing through */
+    if(a&&clock.all>=3)send();
+    clock.at=p;clock.all=0;clock.opened=!!p.i;clock.stay=0}
+  else if(p.l)a.l=p.l;
+  if(document.visibilityState!=='visible'||now-clock.seen>18e4)return;
+  clock.secs+=gone;clock.all+=gone;
+  if(clock.at.i&&clock.all>=60&&!clock.stay){clock.stay=1;send()}
+  else if(clock.secs>=60)send();
+}
+listen(window);used();setInterval(tick,5000);
+document.addEventListener('visibilitychange',function(){tick();if(document.visibilityState==='hidden'&&clock.all>=3)send(true)});
+window.addEventListener('pagehide',function(){if(clock.all>=3)send(true)});
 
 /* ---- the same door the draft uses: claude.use('db' | 'user' | 'assets' | 'downloads') ---- */
 function snap(d){return{exists:d!=null,data:function(){return d==null?undefined:d},metadata:{}}}

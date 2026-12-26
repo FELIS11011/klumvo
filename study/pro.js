@@ -7,7 +7,7 @@ const plain=s=>String(s).replace(/<[^>]+>/g,'');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 P.esc=esc;
 /* short form in the unit files -> the shape the practice page uses */
-P.q=q=>q.t=='say'?{type:'la',q:q.q,a:q.a,r:q.r}:q.t=='type'?{type:'blank',q:q.q,a:q.a,why:q.y}:q.t=='mc'?{type:'mc',q:q.q,a:q.a,wrong:q.w,why:q.y}:q.t=='num'?{type:'num',q:q.q,a:q.a,unit:q.u,tol:q.tol==null?.02:q.tol,why:q.y}:q.t=='order'?{type:'order',q:q.q,steps:q.o,why:q.y}:{type:'match',q:q.q,m:q.m,why:q.y};
+P.q=q=>isN(q)?{type:'la',q:q.q,a:numF(q).map(p=>(p.l?p.l+' ':'')+'<b>'+faNice(p)+'</b>').join('<br>')+(q.y?'<br>'+q.y:''),f:numF(q),self:1}:q.t=='say'?{type:'la',q:q.q,a:q.a,r:q.r}:q.t=='type'?{type:'blank',q:q.q,a:q.a,why:q.y}:q.t=='mc'?{type:'mc',q:q.q,a:q.a,wrong:q.w,why:q.y}:q.t=='num'?{type:'num',q:q.q,a:q.a,unit:q.u,tol:q.tol==null?.02:q.tol,why:q.y}:q.t=='order'?{type:'order',q:q.q,steps:q.o,why:q.y}:{type:'match',q:q.q,m:q.m,why:q.y};
 
 /* ---------- marking ---------- */
 const SUB='₀₁₂₃₄₅₆₇₈₉';
@@ -101,7 +101,7 @@ P.la=(key,q)=>{const s0=LA[key];if(s0&&s0.wake){delete s0.wake;if(s0.res){const 
 P.keepOut=pre=>{const o={la:{},mw:{}},has=k=>pre.some(x=>k.startsWith(x));for(const k in LA)if(has(k)){const{q,old,res,wake,fl,ink,...s}=LA[k];o.la[k]={...s,ink:ink.map(t=>({c:t.c,p:t.p.map(a=>[+a[0].toFixed(4),Math.round(a[1]*10)/10,Math.round(a[2]*10)/10])})),res:res&&{hit:res.hit,close:res.close}}}
  for(const k in MW)if(has(k)){const{q,...s}=MW[k];o.mw[k]=s}return JSON.parse(JSON.stringify(o))};
 P.keepIn=o=>{for(const k in o.la||{})LA[k]={...o.la[k],wake:1};for(const k in o.mw||{})MW[k]=o.mw[k]};
-P.laState=k=>LA[k];
+P.laState=k=>LA[k];P.laHand=k=>{const s=LA[k];if(!s||s.res||s.fin)return;const q=s.q;if(s.mode=='f'){q.f.forEach((p,i)=>s.fr[i]=(s.fv[i]||'').trim()?FA.check(p,s.fv[i],q.q):null);s.fin=q.f.every((p,i)=>s.fr[i]&&s.fr[i].ok)?'ok':'no'}else if(q.r){laMark(s);if(s.mode=='d')s.res={...s.res,hit:s.res.p.map(()=>false),close:s.res.p.map(()=>false)}}else if(q.f&&s.mode=='t'){const v=s.text.trim()?FA.free(q.f,s.text,q.q):false;s.tm=1;s.fin=v?'ok':'no'}else s.fin='no'};
 /* what they answered, in words, for the mistake book */
 P.laSay=k=>{const s=LA[k];if(!s)return '';const f=(s.fv||[]).filter(v=>v&&v.trim()).join(', '),t=(s.text||'').trim().slice(0,400);return s.mode=='d'&&s.ink.length?'ur drawing':esc(s.mode=='f'?f||t:t||f)};P.mwGet=k=>MW[k];P.laReset=pre=>{for(const k in LA)if(k.startsWith(pre))delete LA[k]};
 /* final answer only: work it out on paper, type what u got (reading + marking lives in ans.js) */
@@ -137,7 +137,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(D.fk){let i=el.querySelector('.fa-i:focus')||el.querySelector(`.fa-i[data-fi="${s.fl||0}"]`);if(!i||i.disabled)i=el.querySelector('.fa-i:not(:disabled)');if(!i)return;const a=i.selectionStart,z=i.selectionEnd;i.setRangeText(D.fk,a,z,'end');i.focus({preventScroll:true});s.fv[+i.dataset.fi]=i.value}
  else if(D.fc)faGo(el);else if(D.fs){el.querySelectorAll('.fa-i').forEach(i=>s.fv[+i.dataset.fi]=i.value);faDone(el,s,'no');again(el)}else{s.fin=null;faDone(el,s,D.fg);again(el)}});
 document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('[data-fk]'))e.preventDefault()});
-document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('fa-i')){const s=LA[e.target.closest('.la').dataset.la];if(s)s.fl=+e.target.dataset.fi}});
+document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('fa-i')){const s=LA[e.target.closest('.la').dataset.la];if(s)s.fl=+e.target.dataset.fi;if(innerWidth<=700)keysTo(e.target)}});
+const keysTo=i=>{const k=i.closest('.fa').querySelector('.fa-k'),l=i.closest('.fa-l');if(!k||!l||l.nextElementSibling===k)return;const y=i.getBoundingClientRect().top;l.after(k);const d=i.getBoundingClientRect().top-y;if(d)try{(parent!==window?parent:window).scrollBy({top:d*scale(),behavior:'instant'})}catch(_){}};
 document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('fa-i')){const s=LA[e.target.closest('.la').dataset.la];if(s)s.fv[+e.target.dataset.fi]=e.target.value;e.target.classList.remove('no')}});
 document.addEventListener('keydown',e=>{const i=e.target;if(e.key!='Enter'||e.isComposing||!i.classList||!i.classList.contains('fa-i'))return;e.preventDefault();const el=i.closest('.la'),L=[...el.querySelectorAll('.fa-i:not(:disabled)')],n=L.find(x=>!x.value.trim());if(n)n.focus();else faGo(el)});
 const FLIP='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9c5-6 16-7 21-1M26.500 2.500V8.500H20.500"/><rect x="8" y="13.500" width="16" height="14" rx="3.500" fill="#fff"/><path d="M12.500 20.500h7"/></svg>';
@@ -224,13 +225,14 @@ const hintSeen=()=>P.fw.hints();const hintDone=id=>{const h=hintSeen();if(!h[id]
 P.hint=()=>{if(hintNow&&hintNow.el.isConnected)return;hintNow=null;const seen=hintSeen(),day=P.hintAt||0;if(Date.now()-day<8000&&P.hintLast)return;
  for(const[id,sel,txt]of HINT){if(seen[id])continue;const t=document.querySelector(sel);if(!t||!t.offsetWidth)continue;if(id=='flip'){const x=t.closest('.la').querySelector('.la-t');if(x&&x.value)continue}const r=t.getBoundingClientRect(),b=document.getElementById('app'),z=b.getBoundingClientRect(),k=z.width/b.offsetWidth||1,left=r.left-z.left>z.width/2;
   const e=document.createElement('div');e.className='hnt'+(left?' l':'');e.setAttribute('role','note');e.innerHTML=`<b>${txt}</b><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M6 36C22 38 40 32 50 12"/><path d="M38 15 51 8l4 14"/></svg>`;b.append(e);if(id=='save'&&innerWidth<=700){/* phones: sit in the row, so it never covers words */e.classList.add('in');t.append(e);hintNow={id,el:e};return}
+  if(id=='flip'&&innerWidth<=700){e.classList.add('side','up');e.querySelector('svg').innerHTML='<path d="M4 14C20 6 36 8 47 28"/><path d="M34 22 48 31l6-15"/>';e.style.cssText='left:0;top:0;animation:none';const g=e.getBoundingClientRect();e.style.left=r.right-g.width-g.left-6+'px';e.style.top=r.top-g.height-g.top-1+'px';hintNow={id,el:e};return}
   /* the page can be zoomed, so measure how far one px really goes */e.style.cssText='left:0;top:0;animation:none';const m0=e.getBoundingClientRect();e.style.cssText='left:100px;top:0;animation:none';const u=(e.getBoundingClientRect().left-m0.left)/100||1;
   const x=r.left+r.width/2;e.style.cssText=`left:${(left?x-m0.width-m0.left+4:x-m0.left-4)/u}px;top:${(r.bottom-m0.top+4)/u}px`;/* keep it on the page */const e1=e.getBoundingClientRect(),lim=Math.min(z.right,document.documentElement.clientWidth)-6,o=Math.max(0,e1.right-lim)||Math.min(0,e1.left-Math.max(z.left,0)-2);if(o)e.style.left=parseFloat(e.style.left)-o/u+'px';if(id=='zoom'){/* next to the buttons, never on top of a box to type in */e.classList.add('side');e.querySelector('svg').innerHTML='<path d="M4 24C20 30 36 30 52 22"/><path d="M40 14 53 21l-9 12"/>';const g=e.getBoundingClientRect();e.style.left=parseFloat(e.style.left)+(r.left-6-g.right)/u+'px';e.style.top=parseFloat(e.style.top)+(r.top+r.height/2-g.top-g.height/2)/u+'px'}hintNow={id,el:e};return}};
 document.addEventListener('pointerdown',()=>{if(hintNow){const id=hintNow.id;P.hintAt=Date.now();P.hintLast=id;hintDone(id)}},true);
 
 /* ---------- typed blanks ---------- */
 /* keep = where the typed word is remembered until it's checked */
-P.bl=(key,a,cls,keep)=>`<span class="bl"><input class="bl-i ${cls||''}" data-bl="${esc(key)}" data-ans="${esc(a)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ur answer"${keep?` data-keep="${esc(keep)}~" value="${esc((LA[keep+'~']||{}).text||'')}"`:''} size="${Math.min(18,Math.max(8,a.split('|')[0].length+2))}"><button class="ka-mini bl-b" data-blc="1">check</button><span class="bl-m" role="status"></span></span>`;
+P.bl=(key,a,cls,keep)=>`<span class="bl"><input class="bl-i ${cls||''}" data-bl="${esc(key)}" data-ans="${esc(a)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="ur answer"${keep?` data-keep="${esc(keep)}~" value="${esc((LA[keep+'~']||{}).text||'')}"`:''} size="${Math.min(18,Math.max(8,a.split('|')[0].length+2))}"><button class="ka-mini bl-b" data-blc="1">check</button><span class="bl-m" role="status"></span></span>`;
 P.sjOf=d=>String(d||'').split(/[|#]/)[0].replace(/-u\d+\w*$/,'');
 const blFlag=(w,v,q)=>{const i=w.querySelector('input');if(!v||!v.trim()||w.querySelector('.mk-x'))return;const box=w.closest('li,.mt-q,.x-b,p,.grp')||w,tx=box.cloneNode(true);tx.querySelectorAll('.bl').forEach(b=>b.replaceWith('____'));const t=document.createElement('span');t.className='bl-f';const k='bl:'+i.dataset.bl+':'+i.dataset.ans;t.innerHTML=P.flagBox(k,P.flat({q:tx.textContent.trim().slice(0,400),subject:P.sjOf(P.fw.st.d||P.fw.st.k),m:1},i.dataset.ans.split('|')[0],v,0));FL[k].bl=i.dataset.bl;/* the full stop stays with the word, before the button */const n=w.nextSibling,c=n&&n.nodeType==3&&n.data.match(/^\s*[.,;:!?)]+/);if(c){n.data=n.data.slice(c[0].length);w.append(c[0].trim())}w.append(t.firstChild)};
 P.blShow=(w,v,ok)=>{if(!ok)blFlag(w,v);const i=w.querySelector('input'),m=w.querySelector('.bl-m');i.value=v;i.disabled=true;i.classList.add(ok?'yes':'no');w.querySelector('button').hidden=true;m.innerHTML=ok?'yep':`it's <b>${esc(i.dataset.ans.split('|')[0])}</b>`};
@@ -250,8 +252,8 @@ const mwIn=s=>{const N=s.q.length,full=Object.keys(s.p).length==N,col=(x,sd,i,t)
  const ok=s.q.filter((q,i)=>s.p[i]!=null&&s.q[s.p[i]][1]===q[1]).length;
  return `<div class="mw-g"><svg class="mw-s" aria-hidden="true"></svg><div class="mw-c">${s.q.map((q,i)=>col(q,'l',i,q[0])).join('')}</div><div class="mw-c r">${s.o.map(i=>col(0,'r',i,s.q[i][1])).join('')}</div></div>
  <div class="mt-row">${s.done?`<p class="mt-v ${ok==N?'y':'n'}" role="status">${s.fg?'counted as right':`${ok} of ${N} right`}</p>${ok<N&&!s.fg?`<div class="mk mk-x" data-fm="1">${flagIn({})}</div>`:''}`:`<button class="ka-btn" data-mwk="1"${full?'':' disabled'}>${full?'Check':`${Object.keys(s.p).length} of ${N} joined`}</button>`}</div>`};
-const mwDraw=el=>{el.innerHTML=mwIn(MW[el.dataset.mw]);mwLines(el)};
-function mwLines(el,live){const s=MW[el.dataset.mw],g=el.querySelector('.mw-g'),v=el.querySelector('svg');if(!g||!g.clientWidth)return;const R=g.getBoundingClientRect(),z=g.clientWidth/R.width;v.setAttribute('viewBox',`0 0 ${g.clientWidth} ${g.clientHeight}`);
+const mwDraw=el=>{el.innerHTML=mwIn(MW[el.dataset.mw]);mwLines(el);if(innerWidth<=700)requestAnimationFrame(()=>mwLines(el))};
+function mwLines(el,live){const s=MW[el.dataset.mw],g=el.querySelector('.mw-g'),v=el.querySelector('svg');if(!g||!g.clientWidth)return;if(innerWidth<=700&&!live){g.classList.remove('tight');if(g.scrollWidth>g.clientWidth+1)g.classList.add('tight')}const R=g.getBoundingClientRect(),z=g.clientWidth/R.width;v.setAttribute('viewBox',`0 0 ${g.clientWidth} ${g.clientHeight}`);
  const at=n=>{const r=n.querySelector('.kn').getBoundingClientRect();return[(r.left+r.width/2-R.left)*z,(r.top+r.height/2-R.top)*z]};
  const ln=(a,b,c,bad)=>{const m=(a[0]+b[0])/2,d=`M${a[0]} ${a[1]}C${m} ${a[1]} ${m} ${b[1]} ${b[0]} ${b[1]}`;return `<path d="${d}" stroke="rgba(60,50,90,.22)" stroke-width="7" transform="translate(0 2)"/><path d="${d}" stroke="${bad?'#c0697a':c}" stroke-width="5.5" stroke-dasharray="${bad?'3 11':'13 6'}"/>`};
  let h='';for(const l in s.p){const a=el.querySelector(`[data-l="${l}"]`),b=el.querySelector(`[data-r="${s.p[l]}"]`);if(a&&b)h+=ln(at(a),at(b),THR[l%THR.length],s.done&&s.q[s.p[l]][1]!==s.q[l][1])}
@@ -349,12 +351,34 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 /* ---------- lessons from zero ---------- */
 const pic=(id,hi,tap)=>{const F=P.fw,L=F.dg();if(!L)return '<p class="mt-hint">loading the picture…</p>';const d=L.find(x=>x.id==id);if(!d)return '';const H=(hi||[]).map(x=>x.toLowerCase());
  return `<div class="dgw ls-p" style="max-width:${Math.min(720,Math.round(d.w/d.h*520))}px"><div class="dgi" style="aspect-ratio:${d.w}/${d.h}"><span class="dgv${tap?'':' lsa'}"><img src="dg/${d.id}.webp" alt="${F.dgTitle(d)}"></span>${d.sp.map((p,i)=>{const h=H.includes(p[5].toLowerCase());return tap?`<button class="dgb${tap.o&&h?' open on':''}${tap.bad==i?' bad':''}" data-lst="${i}" aria-label="number ${p[4]}" style="left:${p[0]}%;top:${p[1]}%;width:${p[2]}%;height:${p[3]}%;${tap.o&&h?`background:url(dg/${d.id}.webp) ${p[0]/(100-p[2])*100}% ${(50+p[1]/2)/(100-p[3]/2)*100}%/${1e4/p[2]}% ${2e4/p[3]}% no-repeat #fff`:''}"><span>${p[4]}</span></button>`:h?`<i class="ls-hi" style="left:${p[0]}%;top:${p[1]}%;width:${p[2]}%;height:${p[3]}%"></i>`:''}).join('')}</div></div>`};
-const ASK={tap:1,sort:1,match:1,order:1,mc:1,type:1};
+const ASK={label:1,tap:1,sort:1,match:1,order:1,mc:1,type:1,num:1,fa:1};
+/* a typed number, formula, set or interval. f = the same short text the tests use, or a + u + tol for one number.
+   an answer that can't be read doesn't count. with a hint, the first miss shows it and allows one more try (still counted as a miss) */
+const isN=x=>x.t=='num'||x.t=='fa',numF=x=>FA.list(x.f||`@${x.a}${x.u?'#'+x.u:''}`,String(x.k||(P.fw.st||{}).k||'').replace('|','-'),x.tol);
+const numIn=(x,s)=>{const F=numF(x),v=s.v||[],r=s.r||[],sy=x.keys||(F.some(p=>'fsi'.includes(p.k)||p.o=='x')?KEYS.m.filter(c=>F.some(p=>p.k=='i')||!'≤≥∞∪'.includes(c)):F.some(p=>p.u)&&/^phys/.test(x.k||P.fw.st.k)?KEYS.p:[]);
+ return `<div class="ls-nu">${F.map((p,i)=>`<label class="ls-nl"><span>${p.l||''}</span><input type="text" class="ls-ni${r[i]?r[i].ok?' yes':r[i].unread?'':' no':''}" data-lsi="${i}" value="${esc(v[i]||'')}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${esc(plain(p.l||'ur answer'))}" placeholder="${p.u?'number + unit':p.k=='s'?'like 2, −3':p.k=='i'?'like x > 2':p.k=='p'?'like (2, 5)':'ur answer'}"${s.done||r[i]&&r[i].ok?' disabled':''}><small role="status">${r[i]&&(r[i].t||(r[i].ok?'yep':''))||''}</small></label>`).join('')}
+ ${s.done?s.ok?'':`<p class="ls-na">${F.map((p,i)=>r[i]&&r[i].ok?'':`<span>${p.l||''} <b>${faNice(p)}</b></span>`).join(' ')}</p>`:`${sy.length?`<div class="ls-nk" role="group" aria-label="symbols">${sy.map(c=>`<button type="button" data-lsk="${c}">${c}</button>`).join('')}</div>`:''}<div class="mt-row"><button class="ka-btn" data-lsc="1">Check</button></div>`}</div>`};
+const numGo=()=>{const st=P.fw.st,x=st.L[st.j],s=st.s;if(s.done)return;s.v=s.v||[];document.querySelectorAll('.ls-ni').forEach(i=>s.v[+i.dataset.lsi]=i.value);if(!s.v.some(v=>v&&v.trim())){s.hint='type ur answer first';P.fw.keep();return}
+ const F=numF(x);s.hint='';s.r=F.map((p,i)=>s.r&&s.r[i]&&s.r[i].ok?s.r[i]:(s.v[i]||'').trim()?FA.check(p,s.v[i],x.q):null);
+ if(s.r.every(r=>r&&r.ok))lsEnd(!s.err);else if(!s.r.some(r=>r&&r.unread)){if(!s.err&&x.hint){s.err=1;s.hint='<b>Hint:</b> '+x.hint}else lsEnd(false)}
+ P.fw.keep();const n=document.querySelector('.ls-ni:not(:disabled)');if(n&&!s.done)n.focus({preventScroll:true})};
+document.addEventListener('input',e=>{const i=e.target;if(i.classList&&i.classList.contains('ls-ni')){const s=P.fw.st.s;(s.v=s.v||[])[+i.dataset.lsi]=i.value;i.classList.remove('no')}});
+document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('ls-ni'))numIn.at=+e.target.dataset.lsi});
+document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('[data-lsk]'))e.preventDefault()});
+document.addEventListener('keydown',e=>{const i=e.target;if(e.key!='Enter'||e.isComposing||!i.classList||!i.classList.contains('ls-ni'))return;e.preventDefault();const n=[...document.querySelectorAll('.ls-ni:not(:disabled)')].find(x=>!x.value.trim());if(n)n.focus();else numGo()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lsc],[data-lsk]');if(!b)return;if(b.dataset.lsc){numGo();return}
+ const L=[...document.querySelectorAll('.ls-ni:not(:disabled)')],i=L.find(x=>x===document.activeElement)||L.find(x=>+x.dataset.lsi==numIn.at)||L[0];if(!i)return;i.setRangeText(b.dataset.lsk,i.selectionStart,i.selectionEnd,'end');i.focus({preventScroll:true});i.dispatchEvent(new Event('input',{bubbles:true}))});
 P.lesson=k=>{const u=P.U[k.split('|')[0]+'|'+P.fw.unitNo(k)];return u&&u.lessons&&u.lessons[k.split('|')[1]]};
+/* a lesson can be one part of a topic: {of:'K1'}. base = the topic it belongs to, or null */
+P.base=k=>{const [s,id]=k.split('|'),L=P.lesson(k),b=L&&L.of||id;return P.fw.topic(s,b)?s+'|'+b:null};
+/* the lesson to open for a topic: itself, or its first part that isn't done */
+P.lesOf=k=>{if(P.lesson(k))return k;const [s,id]=k.split('|'),u=P.U[s+'|'+P.fw.unitNo(k)],I=u&&u.lessons?Object.keys(u.lessons).filter(i=>u.lessons[i].of==id):[];return I.length?s+'|'+(I.find(i=>!(P.fw.prog[s+'|'+i]||{}).les)||I[0]):null};
+/* every part done = the topic is learned */
+P.lesDone=k=>{const [s,id]=k.split('|'),u=P.U[s+'|'+P.fw.unitNo(k)],o=u.lessons[id].of;if(o&&o!=id&&Object.keys(u.lessons).every(i=>u.lessons[i].of!=o||(P.fw.prog[s+'|'+i]||{}).les))P.fw.setP(s+'|'+o,{learn:true})};
 P.drill=(k,q)=>{const u=P.U[k.split('|')[0]+'|'+P.fw.unitNo(k)];return u&&u.dr&&u.dr[q]};
 /* today's review: every question from a lesson comes back after about 1, 3 and 7 days. a miss starts over */
 const GAP=[1,3,7],CAP=10,day=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)},hsh=t=>{let h=5381;for(const c of t)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
-const revQ=x=>x.t!='tap'&&!x.g&&ASK[x.t],qcStep=q=>({t:q[0],q:q[1],a:q[2],w:q[3]||undefined,y:q[4]});
+const revQ=x=>x.t!='tap'&&x.t!='label'&&!x.g&&ASK[x.t],qcStep=q=>({t:q[0],q:q[1],a:q[2],w:q[3]||undefined,y:q[4]});
 const revPool=k=>{const [s,id]=k.split('|'),T=P.lesson(k),u=P.U[s+'|'+P.fw.unitNo(k)];return T?[...T.steps.filter(revQ),...((u.qc||{})[id]||[]).map(qcStep)]:[]};
 P.rev=(k,q,ok,review)=>{const K='rev|'+k,h=hsh(q),o=P.fw.prog[K]||{},c=o[h],D=day();if(!c&&review)return;if(c&&ok&&!review)return;
  const g=ok&&c?c[0]+1:0;P.fw.setP(K,{[h]:[g,g<GAP.length?D+GAP[g]:0,ok?0:1]})};
@@ -368,36 +392,41 @@ P.revDue=()=>{const pr=P.fw.prog,D=day(),t=pr.revday||{},left=Math.max(0,CAP-(t.
 P.revCard=()=>{const r=P.revDue();if(!r.all)return '';const n=r.L.length;return n?`<section class="rv felt"><div><h2>Today: ${n} to review</h2><p>${r.L.some(x=>x.r[2])?'the ones u missed come first':'a quick look back, mixed topics'}</p></div><button class="ka-btn" data-rev="1">Start</button></section>`:`<p class="rv-n">all caught up. next review ${r.next<=1?'tomorrow':'in '+r.next+' days'}</p>`};
 P.startRev=()=>{const L=P.revDue().L;if(!L.length)return;P.mwReset('ls');P.fw.leave();P.fw.st={screen:'les',k:'rev',L,j:0,s:{},ok:0,n:0,run:Date.now()};P.fw.render();P.fw.toTop()};
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-rev]'))P.startRev()});
-P.start=(k,fresh)=>{const S=P.lesson(k).steps.map((x,i)=>({...x,i}));const w=!fresh&&P.wakeLes&&P.wakeLes(k,S);if(w){P.fw.st={screen:'les',k,...w};P.fw.render();P.fw.toTop();return}P.mwReset('ls');P.fw.st={screen:'les',k,L:S,j:0,s:{},ok:0,n:0,run:Date.now()};P.fw.render();P.fw.toTop()};
-P.lesScr=()=>{const F=P.fw,st=F.st,T=st.k=='rev'?{t:'Today'}:P.lesson(st.k),N=st.L.length,x=st.L[st.j],s=st.s,H=c=>F.top()+`<div class="mt sp2 ls"><div class="mt-h"><div><h1>${T.t}</h1></div></div>${F.bar(st.j/N*100)}${c}</div>`;
+P.finMiss=()=>lsEnd(false);
+P.start=(k,fresh)=>{if(P.finK(k))return P.finGo(k,fresh);const S=P.lesson(k).steps.map((x,i)=>({...x,i}));const w=!fresh&&P.wakeLes&&P.wakeLes(k,S);if(w){P.fw.st={screen:'les',k,...w};P.fw.render();P.fw.toTop();return}P.mwReset('ls');P.fw.st={screen:'les',k,L:S,j:0,s:{},ok:0,n:0,run:Date.now()};P.fw.render();P.fw.toTop()};
+P.lesScr=()=>{const F=P.fw,st=F.st,T=st.k=='rev'?{t:'Today'}:P.finK(st.k)?P.finT(st):P.lesson(st.k),N=st.L.length,x=st.L[st.j],s=st.s,H=c=>F.top()+`<div class="mt sp2 ls"><div class="mt-h"><div><h1>${T.t}</h1></div></div>${F.bar(st.j/N*100)}${c}</div>`;
  if(!x&&st.k=='rev')return H(`<section class="grp"><div class="form ls-f"><h2>done for today!</h2><p>${st.ok} of ${st.n} right first try.${st.ok<st.n?' The missed ones come back tomorrow.':''}</p><div class="mt-row"><button class="ka-btn" data-a="home">Back to study hub</button></div></div></section>`);
- if(!x){const nx=P.nextLes(st.k);return H(`<section class="grp"><div class="form ls-f"><h2>u learned it!</h2><p>${st.n?`${st.ok} of ${st.n} right first try.`:''}</p><ul class="ls-k">${T.sum.map(y=>`<li>${y}</li>`).join('')}</ul><div class="mt-row"><button class="ka-btn" data-a="prac" data-k="${st.k}">Practice it${F.PAD}</button>${nx?`<button class="ka-btn ghost" data-les="${nx}">Next: ${P.lesson(nx).t}</button>`:''}<button class="ka-btn ghost" data-les="${st.k}">Do it again</button></div></div></section>`)}
+ if(!x&&P.finK(st.k))return H(P.finEnd(st));
+ if(!x){const nx=P.nextLes(st.k);return H(`<section class="grp"><div class="form ls-f"><h2>u learned it!</h2><p>${st.n?`${st.ok} of ${st.n} right first try.`:''}</p><ul class="ls-k">${T.sum.map(y=>`<li>${y}</li>`).join('')}</ul><div class="mt-row">${P.base(st.k)?`<button class="ka-btn" data-a="prac" data-k="${P.base(st.k)}">Practice it${F.PAD}</button>`:''}${nx?`<button class="ka-btn ghost" data-les="${nx}">Next: ${P.lesson(nx).t}</button>`:''}<button class="ka-btn ghost" data-les="${st.k}">Do it again</button></div></div></section>`)}
  let b='',ready=!ASK[x.t]||s.done;
  if(x.t=='see')b=(x.p?pic(x.p,x.hi):'')+(x.svg||'');
  if(x.t=='sim'){b=`<div class="sim" data-sim="${x.s}" data-arg="${esc(x.arg||'')}"></div>`;ready=s.done}
+ if(x.t=='label'){s.c=s.c||0;b=(s.done?'':`<p class="ls-c"><b>${x.a[s.c]}</b></p>`)+pic(x.p,x.a.slice(0,s.c),{o:s.c,bad:s.bad})}
  if(x.t=='tap')b=pic(x.p,[x.a],{o:s.done,bad:s.bad});
  if(x.t=='mc'){s.o=s.o||shuf([x.a,...x.w]);b=`<div class="mt-o">${s.o.map((o,i)=>`<button class="opt${s.done?o===x.a?' yes':s.pick===i?' no':'':''}" data-lsm="${i}"${s.done?' disabled':''}>${o}</button>`).join('')}</div>`}
- if(x.t=='type')b=`<div class="ls-ty">${P.bl('ls',x.a)}</div>`;
+ if(x.t=='type')b=s.done?`<div class="ls-ty"><span class="bl">${s.tv?`<input class="bl-i ${s.ok?'yes':'no'}" disabled aria-label="ur answer" value="${esc(s.tv)}">`:''}<span class="bl-m">${s.ok?'yep':`it's <b>${esc(x.a.split('|')[0].replace(/^#|\*$/g,''))}</b>`}</span></span></div>`:`<div class="ls-ty">${P.bl('ls',x.a)}</div>`;
+ if(isN(x))b=numIn(x,s);
  if(x.t=='match')b=P.mw('ls'+st.run+'.'+st.j,x.m);
  if(x.t=='order'){s.o=s.o||shuf(x.o.map((_,i)=>i));s.tp=s.tp||[];b=`<div class="ls-or">${x.o.map((_,i)=>s.tp[i]!=null?`<span class="ls-st"><i>${i+1}</i>${x.o[s.tp[i]]}</span>`:'').join('')}</div><div class="mt-o">${s.o.filter(i=>!s.tp.includes(i)).map(i=>`<button class="opt${s.bad===i?' no':''}" data-lso="${i}">${x.o[i]}</button>`).join('')}</div>`}
  if(x.t=='sort'){s.o=s.o||shuf(x.m.map((_,i)=>i));s.c=s.c||0;const c=x.m[s.o[s.c]];b=`${s.done?'':`<p class="ls-c"><b>${c[0]}</b></p>`}<div class="ls-bins" style="--n:${x.b.length}">${x.b.map((n,i)=>`<div class="ls-bin"><button class="ka-btn ghost${s.shake==i?' snk':''}" data-lsb="${i}"${s.done?' disabled':''}>${n}</button><ul>${s.o.slice(0,s.done?x.m.length:s.c).filter(k=>x.m[k][1]==i).map(k=>`<li${(s.w||{})[k]?' class="w"':''}>${x.m[k][0]}</li>`).join('')}</ul></div>`).join('')}</div>`}
+ if(!/see|tap|label/.test(x.t)&&(x.p||x.svg))b=(x.p?pic(x.p,x.hi):'')+(x.svg||'')+b;
  if(x.wk)b=`<ol class="ls-wk">${x.wk.map(w=>`<li><span>${w}</span></li>`).join('')}</ol>`+b;
- const f=s.done&&x.g?`<p class="mt-v y" role="status">${s.ok?'good guess!':`it's ${x.a}. now see why`}</p>`:s.done&&ASK[x.t]?`<p class="mt-v ${s.ok?'y':'n'}" role="status">${s.ok?'yep, right':'not quite'}</p>${x.y?`<p class="ls-y">${x.y}</p>`:''}${s.ok||x.again?'':'<p class="mt-hint">this one comes back at the end</p>'}`:s.hint?`<p class="mt-hint" role="status">${s.hint}</p>`:'';
+ const f=s.done&&x.g?`<p class="mt-v y" role="status">${s.ok?'good guess!':`it's ${x.a}. now see why`}</p>`:s.done&&ASK[x.t]?`<p class="mt-v ${s.ok?'y':'n'}" role="status">${s.ok?'yep, right':'not quite'}</p>${x.y?`<p class="ls-y">${x.y}</p>`:''}${P.finY(st,x,s)}${s.ok||x.again||P.finC(st.k)?'':'<p class="mt-hint">this one comes back at the end</p>'}`:s.hint?`<p class="mt-hint" role="status">${s.hint}</p>`:'';
  const tx=(x.h||x.q||'')+'. '+(x.b||'')+(x.wk?'. '+x.wk.join('. '):'');
- return H(`<section class="grp"><div class="form ls-f" data-step="${x.t}">${x.g?'<p class="ls-g">just a guess, no score</p>':x.tp?`<p class="ls-g">${x.tp}</p>`:''}<h2>${x.h||x.q}</h2>${x.t!='sort'&&x.b?`<p class="ls-b">${x.b}</p>`:''}${b}${f}<div class="mt-row ls-n">${st.j?'<button class="ka-btn ghost" data-lsx="-1">Back</button>':''}<button class="ka-btn" data-lsx="1"${ready?'':' hidden'}>Next</button></div></div></section>`)};
+ return H(`<section class="grp"><div class="form ls-f" data-step="${x.t}">${x.g?'<p class="ls-g">just a guess, no score</p>':x.tp?`<p class="ls-g">${x.tp}</p>`:P.finP(st,x)}<h2><span>${x.h||x.q}</span></h2>${x.t!='sort'&&x.b?`<p class="ls-b">${x.b}</p>`:''}${b}${f}<div class="mt-row ls-n">${st.j?'<button class="ka-btn ghost" data-lsx="-1">Back</button>':''}<button class="ka-btn" data-lsx="1"${ready?'':' hidden'}>Next</button>${P.finN(st,x,s)}</div></div></section>`)};
 P.nextLes=k=>{const u=P.U[k.split('|')[0]+'|'+P.fw.unitNo(k)],I=Object.keys(u.lessons),i=I.indexOf(k.split('|')[1]);return I[i+1]?k.split('|')[0]+'|'+I[i+1]:null};
-const lsEnd=ok=>{const st=P.fw.st,x=st.L[st.j];st.s.done=1;st.s.ok=ok;if(x.g)return;if(revQ(x)&&P.fw.lesBook)P.fw.lesBook(x.k||st.k,x,ok,st.s);if(!x.again){if(st.k=='rev'){P.rev(x.k,x.q,ok,1);const D=day(),t=P.fw.prog.revday||{};P.fw.setP('revday',{d:D,n:(t.d==D?t.n:0)+1})}else if(revQ(x))P.rev(st.k,x.q,ok);st.n++;if(ok)st.ok++;else st.L.push({...x,again:1})}};
+const lsEnd=ok=>{const st=P.fw.st,x=st.L[st.j];st.s.done=1;st.s.ok=ok;if(x.g)return;if(P.finC(st.k)){st.n++;if(ok)st.ok++;return}if(revQ(x)&&P.fw.lesBook)P.fw.lesBook(x.k||st.k,x,ok,st.s);if(!x.again){if(st.k=='rev'){P.rev(x.k,x.q,ok,1);const D=day(),t=P.fw.prog.revday||{};P.fw.setP('revday',{d:D,n:(t.d==D?t.n:0)+1})}else if(revQ(x))P.rev(x.k||st.k,x.q,ok);st.n++;if(ok)st.ok++;else st.L.push({...x,again:1})}};
 P.lsDone=()=>{const st=P.fw.st;if(st.s.done)return;st.s.done=1;const b=document.querySelector('.ls-n [data-lsx="1"]');if(b)b.hidden=false};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-les],[data-lsx],[data-lsm],[data-lso],[data-lsb],[data-lst],[data-lab]');if(!b)return;const F=P.fw,st=F.st,D=b.dataset;
  if(D.les){P.start(D.les);return}if(D.lab){F.st={screen:'lab'};F.render();F.toTop();return}if(st.screen!='les')return;const x=st.L[st.j],s=st.s;
- if(D.lsx){const n=+D.lsx;st.keep=st.keep||{};st.keep[st.j]=st.s;st.j+=n;st.s=st.keep[st.j]||{};if(!st.L[st.j]&&st.k!='rev')F.setP(st.k,{learn:true,les:st.ok+'/'+st.n});F.render();F.toLes();return}
+ if(D.lsx){const n=+D.lsx;st.keep=st.keep||{};st.keep[st.j]=st.s;st.j+=n;st.s=st.keep[st.j]||{};if(!st.L[st.j]&&P.finK(st.k))P.finDone(st);else if(!st.L[st.j]&&st.k!='rev'){F.setP(st.k,{learn:true,les:st.ok+'/'+st.n});P.lesDone(st.k)}F.render();F.toLes();return}
  if(s.done)return;
  if(D.lsm!=null){s.pick=+D.lsm;lsEnd(s.o[s.pick]===x.a)}
  else if(D.lso!=null){const i=+D.lso;if(x.o[i]===x.o[s.tp.length]){s.tp.push(i);s.bad=null;s.hint='';if(s.tp.length==x.o.length)lsEnd(!s.err)}else{s.bad=i;s.err=1;s.hint='not that one yet'}}
  else if(D.lsb!=null){const k=s.o[s.c],i=+D.lsb;if(x.m[k][1]==i){s.hint='';s.shake=null;s.c++;if(s.c>=x.m.length)lsEnd(!s.w)}else{s.w=s.w||{};s.w[k]=1;s.shake=i;s.hint=x.m[k][2]||'try the other one'}}
- else if(D.lst!=null){const d=F.dg().find(q=>q.id==x.p),i=+D.lst;if(d.sp[i][5].toLowerCase()===x.a.toLowerCase())lsEnd(!s.err);else{s.err=1;s.bad=i;s.hint=`that's ${esc(d.sp[i][5].toLowerCase())}, not it`}}
+ else if(D.lst!=null){const d=F.dg().find(q=>q.id==x.p),i=+D.lst;if(x.t=='label'){if(d.sp[i][5].toLowerCase()===x.a[s.c].toLowerCase()){s.c++;s.bad=null;s.hint='';if(s.c>=x.a.length)lsEnd(!s.err)}else if(!x.a.slice(0,s.c).some(n=>n.toLowerCase()===d.sp[i][5].toLowerCase())){s.err=1;s.bad=i;s.hint=`that's ${esc(d.sp[i][5].toLowerCase())}, not it`}}else if(d.sp[i][5].toLowerCase()===x.a.toLowerCase())lsEnd(!s.err);else{s.err=1;s.bad=i;s.hint=`that's ${esc(d.sp[i][5].toLowerCase())}, not it`}}
  F.keep()});
-P.lsBlank=ok=>{lsEnd(ok);P.fw.keep()};P.lsMatch=r=>{lsEnd(r.every(Boolean));P.fw.keep()};
+P.lsBlank=ok=>{const i=document.querySelector('.ls-ty .bl-i');if(i)P.fw.st.s.tv=i.value;lsEnd(ok);P.fw.keep()};P.lsMatch=r=>{lsEnd(r.every(Boolean));P.fw.keep();setTimeout(()=>document.querySelectorAll('.mw').forEach(e=>mwLines(e)),60)};
 
 /* ---------- little machines to play with ---------- */
 const V=(w,h,c)=>`<svg viewBox="0 0 ${w} ${h}" class="simv" role="img">${c}</svg>`,INK='#2b2f55',SKN='#efcdb4',
@@ -412,7 +441,7 @@ const SIM={
    el.querySelector('.simv').innerHTML=(m=='f'?pl:'')+man(a,l,h)+(m=='f'?'':pl)};
   const b=()=>`<div class="mt-row">${Object.keys(I).map(k=>`<button class="ka-tool chip${m==k?' sel':''}" data-p="${k}" aria-pressed="${m==k}">${I[k][0]}</button>`).join('')}</div>`;
   const all=()=>{el.innerHTML=V(420,350,'')+`<p class="sim-t"><b>${I[m][0]}</b> ${I[m][1]}. Like ${I[m][2]}.</p>`+b();seen[m]=1;if(Object.keys(seen).length==3)done()};all();
-  el.onclick=e=>{const k=e.target.closest('[data-p]');if(k){m=k.dataset.p;all()}};loop(el,draw)},
+  el.onclick=e=>{const k=e.target.closest('[data-p]');if(k){m=k.dataset.p;all();if(calm())draw(600)}};loop(el,draw)},
  /* bend an elbow. arg: move | force */
  elbow(el,done){const arg=el.dataset.arg,hit={};el.innerHTML=V(460,300,'')+'<p class="sim-t"></p>'+slider('straight','30','175','170')+'';el.querySelector('.sim-l').insertAdjacentHTML('beforeend','<span>bent</span>');const r=el.querySelector('input');r.style.direction='rtl';let last=170;
   const go=()=>{const A=+r.value,t=(180-A)*Math.PI/180,ex=250,ey=210,hx=ex+140*Math.cos(t),hy=ey-140*Math.sin(t),F=Math.max(.18,Math.exp(-(((A-105)/42)**2))),up=A<last;last=A;const bul=(180-A)/150;
@@ -442,6 +471,8 @@ const SIM={
  reflex(el,done){const S=[['receptor','feels the heat',70,232],['sensory nerve','carries it in',165,120],['interneuron','in the spinal cord, passes it on',310,70],['motor nerve','carries the order out',235,206],['effector','the muscle pulls ur hand away',120,292]];let i=0;
   const draw=()=>{el.innerHTML=V(440,340,`<path d="M70 232Q100 120 300 74" stroke="${i>1?'#4f93b8':'#d5d8e6'}" stroke-width="9" fill="none"/><path d="M318 84Q290 214 120 292" stroke="${i>3?'#c0697a':'#d5d8e6'}" stroke-width="9" fill="none"/><rect x="274" y="26" width="92" height="92" rx="40" fill="#eccf86"/>${T(320,150,'spinal cord','font-size="19"')}${S.map((s,k)=>`<circle cx="${s[2]}" cy="${s[3]}" r="${k==i-1?25:20}" fill="${k<i?['#d9a93f','#4f93b8','#8f79c0','#c0697a','#6fae83'][k]:'#fff'}" stroke="${INK}" stroke-width="3"/><text x="${s[2]}" y="${s[3]+8}" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="22" fill="${k<i?'#fff':INK}">${k+1}</text>`).join('')}`)+`<p class="sim-t">${i?`<b>${S[i-1][0]}</b>: ${S[i-1][1]}`:'U touch a hot pan. Send the signal.'}</p>${i<5?`<div class="mt-row"><button class="ka-btn" data-go="1">${i?'Next part':'Ouch!'}</button></div>`:''}`;const b=el.querySelector('[data-go]');if(b)b.onclick=()=>{i++;draw();if(i==5)done()}};draw()}
 };
+/* unit files add their own: PRO.sims({name(el,done){...}}). kit = the drawing helpers, fig = a still picture for {t:'see',svg:PRO.fig(w,h,'...','what it shows')} */
+P.sim=SIM;P.sims=o=>Object.assign(SIM,o);P.kit={V,T,slider,INK,SKN,loop:(el,f)=>loop(el,f),calm:()=>calm()};P.fig=(w,h,c,l)=>`<div class="sim"><svg viewBox="0 0 ${w} ${h}" class="simv" role="img"${l?` aria-label="${esc(l)}"`:''}>${c}</svg></div>`;
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const loop=(el,f)=>{if(calm()){f(600);return}const t=n=>{if(!el.isConnected)return;f(n);requestAnimationFrame(t)};requestAnimationFrame(t)};
 function simOn(el){if(el.dataset.on)return;el.dataset.on=1;const f=SIM[el.dataset.sim];if(f)f(el,()=>P.lsDone())}

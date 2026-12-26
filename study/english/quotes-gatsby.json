@@ -1,0 +1,1006 @@
+{
+ "book": "The Great Gatsby",
+ "key": "gatsby",
+ "author": "F. Scott Fitzgerald",
+ "themes": [
+  {
+   "id": "dream",
+   "name": "The dream"
+  },
+  {
+   "id": "money",
+   "name": "Money + class"
+  },
+  {
+   "id": "love",
+   "name": "Love"
+  },
+  {
+   "id": "past",
+   "name": "The past"
+  },
+  {
+   "id": "lies",
+   "name": "Lies + image"
+  },
+  {
+   "id": "careless",
+   "name": "Careless people"
+  },
+  {
+   "id": "symbol",
+   "name": "Symbols"
+  },
+  {
+   "id": "death",
+   "name": "Death"
+  }
+ ],
+ "chars": [
+  "Nick's father",
+  "Nick",
+  "Gatsby",
+  "Tom",
+  "Daisy",
+  "everyone",
+  "Dr. Eckleburg",
+  "Myrtle",
+  "George",
+  "Owl Eyes",
+  "Jordan",
+  "Wolfshiem"
+ ],
+ "quotes": [
+  {
+   "id": "gat-001",
+   "q": "all the people in this world haven't had the advantages that you've had",
+   "who": "Nick's father",
+   "to": "Nick",
+   "ch": 1,
+   "themes": [
+    "money"
+   ],
+   "about": [
+    "Nick"
+   ],
+   "blank": [
+    "advantages"
+   ],
+   "easy": "Not everyone had it as easy as you.",
+   "shows": "The book starts with money and unfair chances."
+  },
+  {
+   "id": "gat-002",
+   "q": "I'm inclined to reserve all judgements",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 1,
+   "themes": [
+    "lies"
+   ],
+   "about": [
+    "Nick"
+   ],
+   "blank": [
+    "reserve",
+    "judgements"
+   ],
+   "easy": "I try not to judge people.",
+   "shows": "Nick says he's fair, but he judges people all the time.",
+   "note": "Ur book might spell it \"judgments\"."
+  },
+  {
+   "id": "gat-003",
+   "q": "an extraordinary gift for hope",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 1,
+   "themes": [
+    "dream"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "gift",
+    "hope"
+   ],
+   "easy": "He was amazing at hoping.",
+   "shows": "Why Nick admires Gatsby: he never stops hoping."
+  },
+  {
+   "id": "gat-004",
+   "q": "what foul dust floated in the wake of his dreams",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 1,
+   "themes": [
+    "dream",
+    "careless"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "dust",
+    "dreams"
+   ],
+   "easy": "The ugly mess that followed his dream.",
+   "shows": "The people around Gatsby are the problem, not his hope."
+  },
+  {
+   "id": "gat-005",
+   "q": "It was a body capable of enormous leverage—a cruel body.",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 1,
+   "themes": [
+    "money"
+   ],
+   "about": [
+    "Tom"
+   ],
+   "blank": [
+    "leverage",
+    "cruel"
+   ],
+   "easy": "He looked strong and mean.",
+   "shows": "Tom uses his power to push people around."
+  },
+  {
+   "id": "gat-006",
+   "q": "that's the best thing a girl can be in this world, a beautiful little fool",
+   "who": "Daisy",
+   "to": "Nick",
+   "ch": 1,
+   "themes": [
+    "love",
+    "money"
+   ],
+   "about": [
+    "Daisy"
+   ],
+   "blank": [
+    "beautiful",
+    "fool"
+   ],
+   "easy": "Girls are better off pretty and clueless.",
+   "shows": "Daisy knows women have few choices. She's hurt under the charm."
+  },
+  {
+   "id": "gat-007",
+   "q": "a single green light, minute and far away",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 1,
+   "themes": [
+    "symbol",
+    "dream"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "green",
+    "light"
+   ],
+   "easy": "One tiny green light, far off.",
+   "shows": "The light is Gatsby's dream: Daisy, close but out of reach."
+  },
+  {
+   "id": "gat-008",
+   "q": "This is a valley of ashes",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 2,
+   "themes": [
+    "symbol",
+    "money"
+   ],
+   "about": [
+    "everyone"
+   ],
+   "blank": [
+    "valley",
+    "ashes"
+   ],
+   "easy": "This place is all ash.",
+   "shows": "Rich people's fun leaves poor people in the dirt."
+  },
+  {
+   "id": "gat-009",
+   "q": "his eyes, dimmed a little by many paintless days, under sun and rain, brood on over the solemn dumping ground",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 2,
+   "themes": [
+    "symbol"
+   ],
+   "about": [
+    "Dr. Eckleburg"
+   ],
+   "blank": [
+    "paintless",
+    "brood"
+   ],
+   "easy": "The old faded eyes stare over the dump.",
+   "shows": "The eyes are like a God who watches but does nothing."
+  },
+  {
+   "id": "gat-010",
+   "q": "I married him because I thought he was a gentleman",
+   "who": "Myrtle",
+   "to": "her guests",
+   "ch": 2,
+   "themes": [
+    "money",
+    "lies"
+   ],
+   "about": [
+    "Myrtle",
+    "George"
+   ],
+   "blank": [
+    "gentleman"
+   ],
+   "easy": "I thought he was classy.",
+   "shows": "Myrtle wants to move up in class. George can't give her that."
+  },
+  {
+   "id": "gat-011",
+   "q": "I was within and without",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 2,
+   "themes": [
+    "lies"
+   ],
+   "about": [
+    "Nick"
+   ],
+   "blank": [
+    "within",
+    "without"
+   ],
+   "easy": "I was part of it and also outside it.",
+   "shows": "Nick joins in and judges at the same time."
+  },
+  {
+   "id": "gat-012",
+   "q": "Tom Buchanan broke her nose with his open hand",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 2,
+   "themes": [
+    "careless"
+   ],
+   "about": [
+    "Tom",
+    "Myrtle"
+   ],
+   "blank": [
+    "nose",
+    "hand"
+   ],
+   "easy": "Tom hit her and broke her nose.",
+   "shows": "Tom is violent and there are no consequences for him."
+  },
+  {
+   "id": "gat-013",
+   "q": "men and girls came and went like moths among the whisperings and the champagne and the stars",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 3,
+   "themes": [
+    "money",
+    "symbol"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "moths",
+    "whisperings",
+    "stars"
+   ],
+   "easy": "Guests came and went like moths.",
+   "shows": "The guests want the glow, not Gatsby."
+  },
+  {
+   "id": "gat-014",
+   "q": "People were not invited—they went there.",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 3,
+   "themes": [
+    "careless"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "invited",
+    "went"
+   ],
+   "easy": "Nobody got invited. They just showed up.",
+   "shows": "The guests use Gatsby. They don't care who he is."
+  },
+  {
+   "id": "gat-015",
+   "q": "Absolutely real—have pages and everything.",
+   "who": "Owl Eyes",
+   "to": "Nick, Jordan",
+   "ch": 3,
+   "themes": [
+    "lies"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "Absolutely",
+    "real"
+   ],
+   "easy": "The books are real!",
+   "shows": "People expect Gatsby to be fake, so a real book is a shock."
+  },
+  {
+   "id": "gat-016",
+   "q": "one of those rare smiles with a quality of eternal reassurance in it",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 3,
+   "themes": [
+    "lies"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "smiles",
+    "reassurance"
+   ],
+   "easy": "His smile made you feel safe.",
+   "shows": "Gatsby's charm is real, and he also uses it."
+  },
+  {
+   "id": "gat-017",
+   "q": "It takes two to make an accident.",
+   "who": "Jordan",
+   "to": "Nick",
+   "ch": 3,
+   "themes": [
+    "careless"
+   ],
+   "about": [
+    "Jordan"
+   ],
+   "blank": [
+    "two",
+    "accident"
+   ],
+   "easy": "There's only a crash if both people are careless.",
+   "shows": "Jordan expects others to clean up for her. It hints at the crash."
+  },
+  {
+   "id": "gat-018",
+   "q": "I am one of the few honest people that I have ever known",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 3,
+   "themes": [
+    "lies"
+   ],
+   "about": [
+    "Nick"
+   ],
+   "blank": [
+    "honest",
+    "known"
+   ],
+   "easy": "I'm honest and most people aren't.",
+   "shows": "Can we trust him? He may be an unreliable narrator."
+  },
+  {
+   "id": "gat-019",
+   "q": "I am the son of some wealthy people in the Middle West—all dead now.",
+   "who": "Gatsby",
+   "to": "Nick",
+   "ch": 4,
+   "themes": [
+    "lies"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "son",
+    "wealthy"
+   ],
+   "easy": "My rich parents are dead.",
+   "shows": "A lie. Gatsby hides that he grew up poor."
+  },
+  {
+   "id": "gat-020",
+   "q": "He's the man who fixed the World's Series back in 1919.",
+   "who": "Gatsby",
+   "to": "Nick",
+   "ch": 4,
+   "themes": [
+    "lies",
+    "money"
+   ],
+   "about": [
+    "Gatsby",
+    "Wolfshiem"
+   ],
+   "blank": [
+    "fixed",
+    "Series"
+   ],
+   "easy": "He cheated the biggest baseball games.",
+   "shows": "Gatsby's money is tied to crime."
+  },
+  {
+   "id": "gat-021",
+   "q": "Gatsby bought that house so that Daisy would be just across the bay.",
+   "who": "Jordan",
+   "to": "Nick",
+   "ch": 4,
+   "themes": [
+    "love",
+    "dream"
+   ],
+   "about": [
+    "Gatsby",
+    "Daisy"
+   ],
+   "blank": [
+    "bought",
+    "bay"
+   ],
+   "easy": "He bought the house to be near her.",
+   "shows": "Everything Gatsby owns is for Daisy."
+  },
+  {
+   "id": "gat-022",
+   "q": "There are only the pursued, the pursuing, the busy, and the tired.",
+   "who": "Nick",
+   "to": "himself",
+   "ch": 4,
+   "themes": [
+    "love"
+   ],
+   "about": [
+    "Nick"
+   ],
+   "blank": [
+    "pursued",
+    "pursuing"
+   ],
+   "easy": "You chase, get chased, or you're busy or tired.",
+   "shows": "Love in this book is a chase, not a partnership."
+  },
+  {
+   "id": "gat-023",
+   "q": "It makes me sad because I've never seen such—such beautiful shirts before.",
+   "who": "Daisy",
+   "to": "Gatsby",
+   "ch": 5,
+   "themes": [
+    "money",
+    "love"
+   ],
+   "about": [
+    "Daisy",
+    "Gatsby"
+   ],
+   "blank": [
+    "sad",
+    "shirts"
+   ],
+   "easy": "These shirts are so nice I'm crying.",
+   "shows": "She cries over things, not over him. Money and love are mixed up."
+  },
+  {
+   "id": "gat-024",
+   "q": "His count of enchanted objects had diminished by one.",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 5,
+   "themes": [
+    "symbol",
+    "dream"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "enchanted",
+    "diminished"
+   ],
+   "easy": "One less magic thing in his life.",
+   "shows": "Getting close to Daisy makes the green light ordinary."
+  },
+  {
+   "id": "gat-025",
+   "q": "the colossal vitality of his illusion",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 5,
+   "themes": [
+    "dream",
+    "love"
+   ],
+   "about": [
+    "Gatsby",
+    "Daisy"
+   ],
+   "blank": [
+    "vitality",
+    "illusion"
+   ],
+   "easy": "His fantasy was huge and alive.",
+   "shows": "No real person could match the Daisy in his head."
+  },
+  {
+   "id": "gat-026",
+   "q": "No amount of fire or freshness can challenge what a man can store up in his ghostly heart.",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 5,
+   "themes": [
+    "dream"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "ghostly",
+    "heart"
+   ],
+   "easy": "Real life can't beat a dream you've had for years.",
+   "shows": "Gatsby loves the dream more than the real Daisy."
+  },
+  {
+   "id": "gat-027",
+   "q": "Jay Gatsby of West Egg, Long Island, sprang from his Platonic conception of himself",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 6,
+   "themes": [
+    "lies",
+    "dream"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "Platonic",
+    "conception"
+   ],
+   "easy": "He made himself up from his own perfect idea.",
+   "shows": "James Gatz invented Jay Gatsby."
+  },
+  {
+   "id": "gat-028",
+   "q": "Can't repeat the past? Why of course you can!",
+   "who": "Gatsby",
+   "to": "Nick",
+   "ch": 6,
+   "themes": [
+    "past",
+    "dream"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "repeat",
+    "past"
+   ],
+   "easy": "Of course we can go back!",
+   "shows": "His biggest mistake: he thinks he can undo 5 years.",
+   "note": "2 parts of 1 line. In the book, \"he cried incredulously\" sits in the middle, so quote 1 part."
+  },
+  {
+   "id": "gat-029",
+   "q": "He wanted nothing less of Daisy than that she should go to Tom and say: \"I never loved you.\"",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 6,
+   "themes": [
+    "past",
+    "love"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "less",
+    "loved"
+   ],
+   "easy": "He wanted her to say she never loved Tom.",
+   "shows": "Gatsby asks for too much. He wants to erase the past."
+  },
+  {
+   "id": "gat-030",
+   "q": "Her voice is full of money.",
+   "who": "Gatsby",
+   "to": "Nick",
+   "ch": 7,
+   "themes": [
+    "money"
+   ],
+   "about": [
+    "Daisy",
+    "Gatsby"
+   ],
+   "blank": [
+    "money"
+   ],
+   "easy": "She sounds rich.",
+   "shows": "For Gatsby, Daisy and being rich are the same dream.",
+   "note": "In the book the line ends with a comma: \"money,\" he said suddenly."
+  },
+  {
+   "id": "gat-031",
+   "q": "Mr. Nobody from Nowhere",
+   "who": "Tom",
+   "to": "Gatsby, Daisy",
+   "ch": 7,
+   "themes": [
+    "money"
+   ],
+   "about": [
+    "Tom",
+    "Gatsby"
+   ],
+   "blank": [
+    "Nobody",
+    "Nowhere"
+   ],
+   "easy": "You're a nobody.",
+   "shows": "Old money will never accept Gatsby."
+  },
+  {
+   "id": "gat-032",
+   "q": "Oh, you want too much!",
+   "who": "Daisy",
+   "to": "Gatsby",
+   "ch": 7,
+   "themes": [
+    "love",
+    "past"
+   ],
+   "about": [
+    "Daisy",
+    "Gatsby"
+   ],
+   "blank": [
+    "much"
+   ],
+   "easy": "You're asking for too much!",
+   "shows": "Daisy can't be the perfect person he dreamed up."
+  },
+  {
+   "id": "gat-033",
+   "q": "I did love him once—but I loved you too.",
+   "who": "Daisy",
+   "to": "Gatsby",
+   "ch": 7,
+   "themes": [
+    "love",
+    "past"
+   ],
+   "about": [
+    "Daisy"
+   ],
+   "blank": [
+    "once",
+    "too"
+   ],
+   "easy": "I loved you both.",
+   "shows": "This breaks Gatsby's dream. The past can't be erased."
+  },
+  {
+   "id": "gat-034",
+   "q": "only the dead dream fought on",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 7,
+   "themes": [
+    "dream"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "dead",
+    "dream"
+   ],
+   "easy": "The dream was dead but still fighting.",
+   "shows": "He has lost Daisy and can't stop trying."
+  },
+  {
+   "id": "gat-035",
+   "q": "So we drove on toward death through the cooling twilight.",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 7,
+   "themes": [
+    "death",
+    "past"
+   ],
+   "about": [
+    "Nick"
+   ],
+   "blank": [
+    "death",
+    "twilight"
+   ],
+   "easy": "We drove toward someone's death.",
+   "shows": "Foreshadowing. It's Myrtle's death, and more after."
+  },
+  {
+   "id": "gat-036",
+   "q": "anybody would have said that they were conspiring together",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 7,
+   "themes": [
+    "careless"
+   ],
+   "about": [
+    "Tom",
+    "Daisy"
+   ],
+   "blank": [
+    "conspiring",
+    "together"
+   ],
+   "easy": "They looked like they were planning something.",
+   "shows": "Tom and Daisy team up to protect themselves."
+  },
+  {
+   "id": "gat-037",
+   "q": "standing there in the moonlight—watching over nothing",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 7,
+   "themes": [
+    "love",
+    "dream"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "nothing"
+   ],
+   "easy": "He was guarding nothing.",
+   "shows": "Gatsby is loyal to a love that's already gone."
+  },
+  {
+   "id": "gat-038",
+   "q": "he had committed himself to the following of a grail",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 8,
+   "themes": [
+    "dream",
+    "love"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "grail"
+   ],
+   "easy": "He was on a holy quest.",
+   "shows": "Daisy became a sacred goal, not a real person."
+  },
+  {
+   "id": "gat-039",
+   "q": "They're a rotten crowd. You're worth the whole damn bunch put together.",
+   "who": "Nick",
+   "to": "Gatsby",
+   "ch": 8,
+   "themes": [
+    "careless"
+   ],
+   "about": [
+    "Nick",
+    "Gatsby"
+   ],
+   "blank": [
+    "rotten",
+    "worth"
+   ],
+   "easy": "You're better than all of them.",
+   "shows": "Nick finally picks a side.",
+   "note": "2 parts of 1 line. In the book, \"I shouted across the lawn\" sits in the middle, so quote 1 part."
+  },
+  {
+   "id": "gat-040",
+   "q": "God sees everything",
+   "who": "George",
+   "to": "Michaelis",
+   "ch": 8,
+   "themes": [
+    "symbol",
+    "careless"
+   ],
+   "about": [
+    "George",
+    "Dr. Eckleburg"
+   ],
+   "blank": [
+    "God",
+    "everything"
+   ],
+   "easy": "God is watching.",
+   "shows": "George thinks the billboard eyes are God. But nothing punishes Tom or Daisy."
+  },
+  {
+   "id": "gat-041",
+   "q": "paid a high price for living too long with a single dream",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 8,
+   "themes": [
+    "dream",
+    "death"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "price",
+    "dream"
+   ],
+   "easy": "He paid a lot for chasing 1 dream.",
+   "shows": "The dream is what destroyed him."
+  },
+  {
+   "id": "gat-042",
+   "q": "Let us learn to show our friendship for a man when he is alive and not after he is dead",
+   "who": "Wolfshiem",
+   "to": "Nick",
+   "ch": 9,
+   "themes": [
+    "careless",
+    "death"
+   ],
+   "about": [
+    "Wolfshiem"
+   ],
+   "blank": [
+    "friendship",
+    "alive"
+   ],
+   "easy": "Be a friend while someone's alive.",
+   "shows": "An excuse. He won't come to Gatsby's funeral."
+  },
+  {
+   "id": "gat-043",
+   "q": "The poor son-of-a-bitch",
+   "who": "Owl Eyes",
+   "to": "Nick",
+   "ch": 9,
+   "themes": [
+    "death"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "poor",
+    "son-of-a-bitch"
+   ],
+   "easy": "Poor guy.",
+   "shows": "Almost nobody came. A near stranger feels the most pity."
+  },
+  {
+   "id": "gat-044",
+   "q": "They were careless people, Tom and Daisy—they smashed up things and creatures",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 9,
+   "themes": [
+    "careless",
+    "money"
+   ],
+   "about": [
+    "Tom",
+    "Daisy"
+   ],
+   "blank": [
+    "careless",
+    "smashed"
+   ],
+   "easy": "They broke things and people and didn't care.",
+   "shows": "Rich people hurt others and get away with it."
+  },
+  {
+   "id": "gat-045",
+   "q": "let other people clean up the mess they had made",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 9,
+   "themes": [
+    "careless",
+    "money"
+   ],
+   "about": [
+    "Tom",
+    "Daisy"
+   ],
+   "blank": [
+    "clean",
+    "mess"
+   ],
+   "easy": "Others had to fix what they broke.",
+   "shows": "Money protects them from consequences."
+  },
+  {
+   "id": "gat-046",
+   "q": "He did not know that it was already behind him",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 9,
+   "themes": [
+    "dream",
+    "past"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "behind"
+   ],
+   "easy": "His dream was already gone.",
+   "shows": "He was chasing something that was in the past."
+  },
+  {
+   "id": "gat-047",
+   "q": "Gatsby believed in the green light",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 9,
+   "themes": [
+    "symbol",
+    "dream"
+   ],
+   "about": [
+    "Gatsby"
+   ],
+   "blank": [
+    "believed"
+   ],
+   "easy": "He believed in his dream.",
+   "shows": "The green light grows into everyone's hope for the future."
+  },
+  {
+   "id": "gat-048",
+   "q": "So we beat on, boats against the current, borne back ceaselessly into the past.",
+   "who": "Nick",
+   "to": "us (narrator)",
+   "ch": 9,
+   "themes": [
+    "past",
+    "dream"
+   ],
+   "about": [
+    "everyone"
+   ],
+   "blank": [
+    "boats",
+    "current",
+    "past"
+   ],
+   "easy": "We keep trying, but the past pulls us back.",
+   "shows": "Last line. Everyone chases dreams and gets pulled back."
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+/* phones only: the reading pages (course, unit, sheets, diagrams). loaded last */
+@media(max-width:700px){
+/* race car + its road */
+html body :is(.lbar,.ka-ubar).car.car{height:46px!important;border-image-width:22px!important}
+html body .car .racer{width:112px!important;bottom:5px!important}
+html body :is(.lbar,.ka-ubar).car.car::after{top:11px!important;bottom:11px!important;width:15px!important}
+.trk.trk.trk{flex-wrap:wrap;gap:2px 12px;margin-bottom:14px}.trk.trk .ka-ubar.car.pfb.pfb{flex:1 0 100%}.trk.trk small{margin-left:auto}
+/* course drawing */
+html body .ka-head .ka-mascot{width:128px!important;top:24px!important;right:10px!important}.ka-head.ka-head:has(.ka-mascot) .ka-ht{max-width:calc(100% - 112px)!important;min-height:92px}
+.homeb.homeb{width:fit-content;max-width:100%;text-align:left;line-height:1.2}
+.homeb.homeb img{width:44px!important;height:44px!important;object-fit:contain;flex:none}
+main:has(>.homeb,.mt.sp2):not(:has(.ka-mascot)){padding-top:10px!important}.ka-head .ka-race .lbar.car.car{margin-top:16px!important}
+/* three tiles in a row: no seam in the middle of the edges */
+.gr.gs.g3:not(.gx)>.shc.shc::before{border-image-repeat:stretch!important}
+/* diagram list: number in the corner, bigger drawing */
+/* sheets: thin frame, more room for words */
+.mt.sp2>section.grp.grp{margin-inline:-12px!important;padding:17px 15px!important}.mt.sp2>section.grp.grp::before{border-image-width:38px!important}
+.mt.sp2 .grp .form.mt-b.mt-b{padding:12px 9px!important}
+.mt.sp2 .mt-b figure{margin:14px 0!important}.mt.sp2 .mt-b :is(h2,h3){line-height:1.25;text-wrap:balance}
+.mt.sp2 .zb{padding:0 0 4px;gap:8px}.mt.sp2 button.zbt.zbt{width:48px;height:44px;font-size:30px}.mt.sp2 button.zbt.zbt::before{border-image-width:18px}
+.pwide::after{content:"swipe to see it all \2192";display:block;font:700 16px Nunito,sans-serif;color:#55597a;padding:4px 0 2px}
+/* tables that don't fit */
+.mt-b table.ptc,.ptc>tbody{display:block!important;width:100%!important;min-width:0!important;background:none!important;border-radius:0!important;overflow:visible!important}
+.ptc>thead,.ptc tr:has(>th:nth-child(2)){display:none!important}
+.mt-b .ptc tr{display:block!important;background:#fffdf7;border-radius:16px;padding:10px 12px;margin:0 0 10px;box-shadow:0 0 0 2px #e6e2f3}
+.mt-b .ptc :is(td,th){display:block!important;width:auto!important;border:0!important;padding:4px 0!important;font-size:18px!important;text-align:left!important;overflow-wrap:break-word;background:none!important}
+.mt-b .ptc tr>:first-child{font:600 20px/1.3 Fredoka,Nunito,sans-serif!important;color:#22243A;padding-bottom:5px!important}
+.ptc td.pe{display:none!important}.ptc .ph{display:block;font:700 16px/1.3 Nunito,sans-serif;color:#6258a6}.ptc .pv{display:block;line-height:inherit}.ptc .pv::before,.ptc .pv::after{content:none}
+.ptc[data-h0]::before{content:attr(data-h0);display:block;font:700 16px/1.3 Nunito,sans-serif;color:#6258a6;padding:0 4px 6px}.mt-b .ptc tr>.pt{font:600 20px/1.3 Fredoka,Nunito,sans-serif!important;padding-top:10px!important}
+.mt-b .ptc.pt1 tr{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}.mt-b .ptc.pt1 tr>*{font:700 18px/1.3 Nunito,sans-serif!important;background:#f1eefa!important;border-radius:12px;padding:6px 10px!important}
+.ptw::after{content:"swipe to see it all \2192";position:sticky;left:0;display:block;width:max-content;font:700 16px Nunito,sans-serif;color:#55597a;padding:6px 0 2px}
+}
+/* small phones: less empty edge, whole words */
+@media(max-width:480px){.ka.ka{margin-inline:-10px}.ka .ka-step.ka-step,.ka .ka-card.ka-card,.ka .ka-head.ka-head{padding-inline:25px!important}}
+@media(max-width:400px){
+.gr.gk .ka-sk .ka-sn.ka-sn{overflow-wrap:normal!important}
+.ka-step h2{flex-wrap:nowrap!important}
+.gr.gs.g3:not(.gx)>.shc.shc span{font-size:16px!important}
+}
+@media(max-width:374px){
+.ka-step.s1 h2.h2,.ka-step.s1 h2{font-size:20px!important;gap:7px}.ka-step.s1 h2 i{width:32px;height:32px;font-size:18px}.ka-step.s1.s1 .ka-btn.ka-btn{padding:10px 14px!important;font-size:19px!important}
+.gr.gk .ka-sk.ka-sk.ka-sk{display:grid!important;grid-template-columns:44px 1fr 1fr;align-items:center}.gr.gk .ka-sk .ka-sn.ka-sn{grid-column:2/4;min-width:0}.gr.gk .ka-sk.ka-sk .ka-mini.ic.ic.ic{width:auto!important}.gr.gk .ka-sk .ka-sn+.ka-mini{grid-column:2}
+html body .ka-head .ka-mascot{width:100px!important}.ka-head.ka-head:has(.ka-mascot) .ka-ht{max-width:calc(100% - 78px)!important}.ka-ht.ka-ht h1{font-size:25px!important}
+.gr.gx .shc.shc,.gr.g1 .shc.shc{padding:8px 10px!important;gap:8px!important}.gr.gx .shc i,.gr.g1 .shc i{width:44px!important;height:44px!important}.gr.gx .shc.shc span,.gr.g1 .shc.shc span{font-size:18px!important;overflow:visible}
+}
+@media(max-width:700px){
+.phn{width:fit-content;max-width:100%;margin:12px auto -6px;padding:10px 20px;border-radius:18px;background:#ece8f8;color:#3c3470;font:600 23px/1.25 Fredoka,Nunito,sans-serif;text-align:center}
+/* the last odd tab fills the row */
+.dgtabs .dgtb:last-child:nth-child(odd){grid-column:1/-1}
+}
+/* ipad: test tiles stack, so the words aren't hidden behind the box */
+@media(min-width:701px) and (max-width:1000px){.gr.g3:not(.gx)>.shc.shc:has(.pst){flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:14px 8px 16px;min-height:148px}.gr.g3:not(.gx)>.shc.shc:has(.pst)::before{border-image-repeat:stretch!important}.gr.g3:not(.gx)>.shc.shc:has(.pst) span{width:auto;flex:none!important}}
+/* smallest iPhones (320 to 374 wide): picture titles, their 2 tabs, "zoom here" and the lesson names all fit */
+@media(max-width:374px){
+#app .mt-h h1:has(.lab-n){font-size:29px;gap:10px;overflow-wrap:anywhere}
+#app .la-tab{padding-left:14px;padding-right:14px;white-space:nowrap;font-size:20px}
+#app .lp-b{padding-left:12px;padding-right:12px;gap:9px}
+#app .lp-b .lp-t{font-size:20px}
+#app .hnt.side{margin-left:4px}
+#app .hnt.side>b{padding-left:9px;padding-right:9px;font-size:17px}
+}

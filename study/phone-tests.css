@@ -1,0 +1,54 @@
+/* phones only: practice tests, extra practice, typed answers, matching, drawing. nothing here touches a screen wider than 700px */
+@media(max-width:700px){
+/* a bit more room for the questions, titles off the stitches */
+.mt:not(.sp2)>section.grp.grp{margin-inline:-12px!important;padding:17px 15px!important}
+.mt:not(.sp2)>section.grp.grp::before{border-image-width:38px!important}
+.mt:not(.sp2) .grp .form.mt-b.mt-b{padding:12px 9px!important}
+.mt:not(.sp2)>section.grp>h2{padding-left:12px}
+/* matching: whole words, never cut in the middle */
+.mw .mw-g.mw-g{gap:0 26px;grid-template-columns:minmax(min-content,1fr) minmax(min-content,1.15fr)}
+/* 16px from the start: the smallest size allowed. it used to grow after the threads were drawn, so they missed the dots */
+.mw .mw-i.mw-i.mw-i,.mw .mw-i.mw-i small{font-size:16px}
+.mw .mw-i.mw-i.mw-i{line-height:1.28;padding:10px 12px 10px 9px!important}
+.mw .mw-i.mw-i.mw-i.r{padding:10px 8px 10px 14px!important}
+.mw .mw-c{min-width:min-content;grid-template-columns:minmax(min-content,1fr)}
+.mw .mw-i.mw-i.mw-i{width:auto;min-width:min-content;justify-self:stretch}
+.mw .mw-i code{white-space:normal;overflow-wrap:anywhere}
+.mw .mw-i.mw-i span{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;min-width:min-content}
+/* smaller dots, so the threads between them can be seen */
+.mw .kn.kn{width:20px;height:20px;margin-top:-10px;right:-10px;border-width:3px}
+.mw .mw-i.r .kn.kn{right:auto;left:-10px}
+/* two very long words side by side on a small phone: only then the right side may split a word */
+.mw .mw-g.tight{grid-template-columns:minmax(min-content,1fr) minmax(0,1.15fr)}
+.mw .tight .mw-c.r{min-width:0;grid-template-columns:minmax(0,1fr)}
+.mw .tight .mw-i.mw-i.mw-i.r{min-width:0}
+.mw .tight .mw-i.mw-i.r span{min-width:0;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+/* blanks: the box and its button stay together, the box grows with the word */
+.mt-q.mt-bl{line-height:1.75}
+.bl{max-width:100%;margin:3px 0}
+.bl:has(>.bl-m:empty){flex-wrap:nowrap}
+.bl .bl-i.bl-i{flex:0 1 auto;min-width:0;padding-left:14px;padding-right:14px}
+.bl .bl-b.bl-b{flex:none}
+@supports(field-sizing:content){.bl .bl-i.bl-i{field-sizing:content;min-width:136px}}
+/* symbol keys: one even grid */
+.fa-k.fa-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fa-k.fa-k button{width:100%;min-height:48px;margin:0;padding-left:4px!important;padding-right:4px!important}
+/* main button + second button on one line */
+.la .mt-row{display:flex;flex-wrap:wrap;gap:10px}
+.la .mt-row .ka-btn.ka-btn{flex:0 1 auto;font-size:18px!important;padding:12px 18px!important;min-height:56px;white-space:nowrap;margin:0}
+/* drawing: two short rows of tools, more space to draw */
+.la-d .la-tools.la-tools{gap:6px;padding:8px}
+.la-tools .la-pen.la-pen{width:44px;height:44px;margin:2px 0}
+.la-tools .la-ib.la-ib.la-ib{font-size:16px;padding:6px 10px!important;min-height:48px;min-width:48px;margin:0}
+.la .la-tabs .la-tab.la-tab,.bl .bl-b.bl-b{min-height:48px}
+/* the "flip it" note sits on the marks line, not on the words under it */
+.hnt.up{gap:2px}
+}
+@media(max-width:385px){
+.mw .mw-g.mw-g{gap:0 20px}
+.mw .mw-i.mw-i.mw-i{padding-left:7px!important;padding-right:10px!important}
+.mw .mw-i.mw-i.mw-i.r{padding-left:13px!important;padding-right:5px!important}
+.la .mt-row .ka-btn.ka-btn{font-size:17px!important;padding:12px 14px!important}
+.la-d .la-tools.la-tools{gap:5px;padding:8px 0}
+.la-tools .la-ib.la-ib.la-ib{padding:6px 7px!important}
+}
